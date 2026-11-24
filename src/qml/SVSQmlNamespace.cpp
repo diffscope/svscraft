@@ -21,7 +21,7 @@
 
 #include <QVariant>
 
-#include <SVSCraftCore/DecibelLinearizer.h>
+#include <SVSCraftCore/Decibels.h>
 #include <SVSCraftCore/MusicPitch.h>
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicModeInfo.h>
@@ -29,17 +29,17 @@
 
 namespace SVS {
 
-    double SVSQmlNamespace::decibelToLinearValue(double decibel, double factor) {
-        return DecibelLinearizer::decibelToLinearValue(decibel, factor);
-    }
-    double SVSQmlNamespace::linearValueToDecibel(double linearValue, double factor) {
-        return DecibelLinearizer::linearValueToDecibel(linearValue, factor);
-    }
     double SVSQmlNamespace::decibelsToGain(double decibels, double minusInfinityDb) {
-        return decibels > minusInfinityDb ? std::pow (10.0, decibels * .05) : .0;
+        return Decibels::decibelsToGain(decibels, minusInfinityDb);
     }
     double SVSQmlNamespace::gainToDecibels(double gain, double minusInfinityDb) {
-        return gain > .0f ? qMax(minusInfinityDb, std::log10(gain) * 20.0) : minusInfinityDb;
+        return Decibels::gainToDecibels(gain, minusInfinityDb);
+    }
+    double SVSQmlNamespace::decibelsToPosition(double decibels, double c, double s) {
+        return Decibels::decibelsToPosition(decibels, c, s);
+    }
+    double SVSQmlNamespace::positionToDecibels(double position, double c, double s) {
+        return Decibels::positionToDecibels(position, c, s);
     }
     MusicPitch SVSQmlNamespace::musicPitch(int key) {
         return MusicPitch(static_cast<qint8>(key));

@@ -17,10 +17,21 @@
  * along with SVSCraft. If not, see <https://www.gnu.org/licenses/>.          *
  ******************************************************************************/
 
-//
-// Created by Crs_1 on 2024/7/17.
-//
+#ifndef SVSCRAFT_DECIBELS_H
+#define SVSCRAFT_DECIBELS_H
 
-#include "DecibelLinearizer.h"
+#include <SVSCraftCore/SVSCraftCoreGlobal.h>
 
-namespace SVS {} // SVS
+namespace SVS {
+
+    class SVSCRAFT_CORE_EXPORT Decibels {
+    public:
+        static double decibelsToGain(double decibels, double minusInfinityDb = -96);
+        static double gainToDecibels(double gain, double minusInfinityDb = -96);
+        static double decibelsToPosition(double decibels, double c = 0, double s = 15);
+        static double positionToDecibels(double position, double c = 0, double s = 15);
+    };
+
+} // SVS
+
+#endif // SVSCRAFT_DECIBELS_H

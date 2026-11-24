@@ -17,34 +17,38 @@
  * along with SVSCraft. If not, see <https://www.gnu.org/licenses/>.          *
  ******************************************************************************/
 
-#ifndef SVSCRAFT_DECIBELLINEARIZER_H
-#define SVSCRAFT_DECIBELLINEARIZER_H
+#include "Decibels.h"
 
+#include <algorithm>
 #include <cmath>
-
-#include <SVSCraftCore/SVSCraftCoreGlobal.h>
 
 namespace SVS {
 
-    class SVSCRAFT_CORE_EXPORT DecibelLinearizer {
-    public:
-        inline static double decibelToLinearValue(double decibel, double factor = -15) {
-            return std::exp((decibel - factor) / - factor) - std::exp(1);
-        }
+    double Decibels::decibelsToGain(double decibels, double minusInfinityDb) {
+        return decibels > minusInfinityDb ? std::pow(10.0, decibels * .05) : .0;
+    }
 
-        inline static double linearValueToDecibel(double linearValue, double factor = -15) {
-            return -factor * std::log(linearValue + std::exp(1)) + factor;
-        }
+    double Decibels::gainToDecibels(double gain, double minusInfinityDb) {
+        return gain > .0 ? std::max(minusInfinityDb, std::log10(gain) * 20.0) : minusInfinityDb;
+    }
 
-        inline static double decibelsToGain(double decibels, double minusInfinityDb = -96) {
-            return decibels > minusInfinityDb ? std::pow (10.0, decibels * .05) : .0;
-        }
+    double Decibels::decibelsToPosition(double decibels, double c, double s) {
+        Q_ASSERT(!(std::isinf(c) && std::isinf(s)));
+        if (std::isinf(c))
+            return c > 0 ? std::exp(decibels / s) : decibels;
+        if (std::isinf(s))
+            return decibels;
+        const double x = (decibels - c) / s;
+        return std::max(x, 0.0) + std::log1p(std::exp(-std::abs(x)));
+    }
 
-        inline static double gainToDecibels(double gain, double minusInfinityDb = -96) {
-            return gain > .0f ? qMax (minusInfinityDb, std::log10 (gain) * 20.0) : minusInfinityDb;
-        }
-    };
+    double Decibels::positionToDecibels(double position, double c, double s) {
+        Q_ASSERT(!(std::isinf(c) && std::isinf(s)));
+        if (std::isinf(c))
+            return c > 0 ? s * std::log(position) : position;
+        if (std::isinf(s))
+            return position;
+        return c + s * (position + std::log1p(-std::exp(-position)));
+    }
 
 } // SVS
-
-#endif // SVSCRAFT_DECIBELLINEARIZER_H

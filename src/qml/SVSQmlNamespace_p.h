@@ -39,10 +39,10 @@ namespace SVS {
         QML_SINGLETON
     public:
 
-        Q_INVOKABLE static double decibelToLinearValue(double decibel, double factor = -15);
-        Q_INVOKABLE static double linearValueToDecibel(double linearValue, double factor = -15);
         Q_INVOKABLE static double decibelsToGain(double decibels, double minusInfinityDb = -96);
         Q_INVOKABLE static double gainToDecibels(double gain, double minusInfinityDb = -96);
+        Q_INVOKABLE static double decibelsToPosition(double decibels, double c = 0, double s = 15);
+        Q_INVOKABLE static double positionToDecibels(double position, double c = 0, double s = 15);
         Q_INVOKABLE static MusicPitch musicPitch(int key);
         Q_INVOKABLE static MusicPitch musicPitch(int key, int octave);
         Q_INVOKABLE static MusicPitch musicPitch(const QString &s);
