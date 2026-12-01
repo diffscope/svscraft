@@ -20,6 +20,7 @@
 import QtQml
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Templates as T
 
 import SVSCraft
 import SVSCraft.UIComponents
@@ -30,7 +31,7 @@ Action {
         Top,
         Bottom
     }
-    property Menu menu: null
+    property T.Menu menu: null
     property Item parentItem: null
     property int menuDisplay: MenuAction.Bottom
     readonly property Action dummyAction: Action {}
@@ -39,8 +40,10 @@ Action {
     DescriptiveAction.statusTip: menu?.DescriptiveAction.statusTip ?? ""
     DescriptiveAction.contextHelpTip: menu?.DescriptiveAction.contextHelpTip ?? ""
     property Binding binding: Binding {
+        target: action.menu
+        property: "y"
         when: action.menu?.visible ?? false
-        action.menu.y: action.menuDisplay === MenuAction.Bottom ? (menu.parent?.height ?? 0) : -menu.height
+        value: action.menuDisplay === MenuAction.Bottom ? (action.menu?.parent?.height ?? 0) : -(action.menu?.height ?? 0)
     }
     onTriggered: (object) => {
         if (menu) {
