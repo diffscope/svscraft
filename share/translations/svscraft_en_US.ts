@@ -70,8 +70,23 @@
 <context>
     <name>CommandPalette</name>
     <message>
-        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="222"/>
-        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="234"/>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="158"/>
+        <source>Expandable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="281"/>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="293"/>
         <source>Current action: </source>
         <translation type="unfinished">Current action: </translation>
     </message>

@@ -128,6 +128,11 @@ namespace SVS {
             CP_KeySequenceRole,
             CP_TagRole,
             CP_IsSeparatorRole,
+            CP_IconRole,
+            CP_DetailRole,
+            CP_CheckableRole,
+            CP_CheckedRole,
+            CP_ExpandableRole,
         };
         Q_ENUM_NS(CommandPaletteRole)
 

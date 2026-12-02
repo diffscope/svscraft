@@ -53,6 +53,11 @@ namespace SVS {
             {SVSCraft::CP_KeySequenceRole, "keySequence"},
             {SVSCraft::CP_TagRole, "tag"},
             {SVSCraft::CP_IsSeparatorRole, "isSeparator"},
+            {SVSCraft::CP_IconRole, "icon"},
+            {SVSCraft::CP_DetailRole, "detail"},
+            {SVSCraft::CP_CheckableRole, "checkable"},
+            {SVSCraft::CP_CheckedRole, "checked"},
+            {SVSCraft::CP_ExpandableRole, "expandable"},
         };
         return roles;
     }
@@ -69,6 +74,9 @@ namespace SVS {
 
         // Check subtitle  
         if (index.data(SVSCraft::CP_SubtitleRole).toString().contains(m_filterText, Qt::CaseInsensitive))
+            return true;
+
+        if (index.data(SVSCraft::CP_DetailRole).toString().contains(m_filterText, Qt::CaseInsensitive))
             return true;
 
         // Check keyword

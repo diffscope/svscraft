@@ -21,6 +21,7 @@ import QtQml
 import QtQml.Models
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.impl as Impl
 import QtQuick.Layouts
 
 import SVSCraft
@@ -152,26 +153,76 @@ Popup {
             }
         }
 
-        Accessible.name: model.title || ""
-        Accessible.description: [model.subtitle || "", model.tag || "", model.description || ""].join("\n")
+        Accessible.name: model.title ?? ""
+        Accessible.description: [model.detail, model.subtitle, model.checkable ? checkState.text : "",
+                                 model.expandable ? qsTr("Expandable") : "", model.tag, model.description]
+                                .filter(text => text).join("\n")
 
         contentItem: ColumnLayout {
             spacing: 4
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 4
-                Text {
+                RowLayout {
                     Layout.fillWidth: true
-                    font: popup.font
-                    text: CommandPaletteHelper.highlightString(itemDelegate.model.title || "", popup.filterText, Theme.highlightColor)
-                    color: itemDelegate._titleColor
-                    textFormat: Qt.RichText
+                    spacing: 8
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: implicitWidth
+                        spacing: 4
+
+                        IconLabel {
+                            visible: !!itemDelegate.model.icon?.source
+                            display: AbstractButton.IconOnly
+                            icon.source: itemDelegate.model.icon?.source ?? ""
+                            icon.color: itemDelegate.model.icon?.color ?? itemDelegate._titleColor
+                            Accessible.ignored: true
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            clip: width < implicitWidth
+                            font: popup.font
+                            text: CommandPaletteHelper.highlightString(itemDelegate.model.title ?? "", popup.filterText, Theme.highlightColor)
+                            color: itemDelegate._titleColor
+                            textFormat: Qt.RichText
+                        }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: implicitWidth
+                        visible: text !== ""
+                        clip: width < implicitWidth
+                        font: popup.font
+                        text: CommandPaletteHelper.highlightString(itemDelegate.model.detail ?? "", popup.filterText, Theme.highlightColor)
+                        color: itemDelegate._subtitleColor
+                        textFormat: Qt.RichText
+                    }
+                    Item {
+                        Layout.fillWidth: true
+                    }
                 }
                 Text {
                     visible: text !== ""
                     font: popup.font
                     text: itemDelegate.model.tag ?? ""
                     color: itemDelegate._tagColor
+                }
+                Switch {
+                    id: checkState
+                    visible: !!itemDelegate.model.checkable
+                    checked: !!itemDelegate.model.checked
+                    text: checked ? qsTr("On") : qsTr("Off")
+                    font: popup.font
+                    padding: 0
+                    focusPolicy: Qt.NoFocus
+                    hoverEnabled: false
+                    containmentMask: QtObject {
+                        function contains(point: point): bool {
+                            return false
+                        }
+                    }
+                    Accessible.ignored: true
                 }
                 Repeater {
                     model: typeof(itemDelegate.model.keySequence) === 'string' ? [itemDelegate.model.keySequence] : itemDelegate.model.keySequence
@@ -191,6 +242,14 @@ Popup {
                             color: itemDelegate._titleColor
                         }
                     }
+                }
+                Impl.ColorImage {
+                    Layout.preferredWidth: 12
+                    Layout.preferredHeight: 12
+                    visible: !!itemDelegate.model.expandable
+                    mirror: itemDelegate.mirrored
+                    source: itemDelegate.model.expandable ? "image://fluent-system-icons/chevron_right?size=12" : ""
+                    color: itemDelegate._titleColor
                 }
             }
             Text {
