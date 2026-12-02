@@ -72,17 +72,17 @@
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="158"/>
         <source>Expandable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">可展开</translation>
     </message>
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
         <source>On</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">开</translation>
     </message>
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">关</translation>
     </message>
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="281"/>

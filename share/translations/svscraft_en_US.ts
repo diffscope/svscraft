@@ -72,17 +72,17 @@
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="158"/>
         <source>Expandable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Expandable</translation>
     </message>
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
         <source>On</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">On</translation>
     </message>
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Off</translation>
     </message>
     <message>
         <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="281"/>
