@@ -64,6 +64,7 @@ T.Dial {
         }
 
         ButtonRectangle {
+            id: dialFace
             control: control
             flat: false
             checked: false
@@ -100,10 +101,11 @@ T.Dial {
         y: control.background.y + control.background.height / 2 - height / 2
         width: 1
         height: 4
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.pressed ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-               Theme.foregroundPrimaryColor
+        readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, dialFace?.hasAccentBackground ?? false)
+        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) :
+               control.pressed ? Theme.foregroundPressedColorChange.apply(baseColor) :
+               control.hovered ? Theme.foregroundHoveredColorChange.apply(baseColor) :
+               baseColor
         transform: [
             Translate {
                 y: -control.background.width * 0.4 + handleItem.height

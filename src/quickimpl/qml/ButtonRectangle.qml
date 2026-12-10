@@ -14,16 +14,35 @@ Rectangle {
     property bool visualFocus: control.visualFocus
     property bool down: control.down
     property bool hovered: control.hovered
+    readonly property bool selected: !!control.highlighted || !!control.checkable && checked
+    readonly property int fillType: {
+        const type = control.ThemedItem.controlType
+        if (selected)
+            return !flat && type === SVS.CT_Normal ? SVS.CT_Accent : type
+        return control.checkable ? SVS.CT_Normal : type
+    }
+    property bool hasAccentBackground: fillType !== SVS.CT_Normal
+                            && (!flat || control.enabled && (selected || down || hovered))
+    readonly property color baseColor: {
+        const color = Theme.controlColor(fillType)
+        return flat && selected && fillType === SVS.CT_Normal
+            ? Theme.controlCheckedColorChange.apply(color) : color
+    }
+    readonly property color idleColor: transparentIf(flat && !selected, baseColor)
+
     function transparentIf(condition, color) {
         return condition ? Qt.rgba(color.r, color.g, color.b, 0) : color
     }
-    property color _checkedColor: flat ? control.ThemedItem.controlType === SVS.CT_Normal ? Theme.controlCheckedColorChange.apply(Theme.buttonColor) : Theme.controlColor(control.ThemedItem.controlType) : control.ThemedItem.controlType === SVS.CT_Normal ? Theme.accentColor : Theme.controlColor(control.ThemedItem.controlType)
-    property color _baseColor: control.checkable || control.highlighted ? checked || control.highlighted ? _checkedColor : Theme.buttonColor : Theme.controlColor(control.ThemedItem.controlType)
-    property color _unactiveColor: control.checkable || control.highlighted ? checked || control.highlighted ? _checkedColor : transparentIf(flat, Theme.buttonColor) : transparentIf(flat, Theme.controlColor(control.ThemedItem.controlType))
-    property color _statusColor: down ? Theme.controlPressedColorChange.apply(_baseColor) :
-                                 control.enabled && hovered ? Theme.controlHoveredColorChange.apply(_baseColor) :
-                                 _unactiveColor
-    color: !control.enabled ? transparentIf(flat, Theme.controlDisabledColorChange.apply(_unactiveColor)) : _statusColor
+
+    color: {
+        if (!control.enabled)
+            return transparentIf(flat, Theme.controlDisabledColorChange.apply(idleColor))
+        if (down)
+            return Theme.controlPressedColorChange.apply(baseColor)
+        if (hovered)
+            return Theme.controlHoveredColorChange.apply(baseColor)
+        return idleColor
+    }
     border.color: visualFocus ? Theme.navigationColor :
             Theme.flatButtonHighContrastBorderColor.a === 0 || ((!control.enabled || !hovered) && !down && !checked && !control.highlighted) ? Theme.borderColor :
             Theme.flatButtonHighContrastBorderColor

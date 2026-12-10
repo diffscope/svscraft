@@ -54,7 +54,8 @@ T.SpinBox {
                Theme.foregroundPrimaryColor
         selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) :
                         Theme.accentColor
-        selectedTextColor: color
+        selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundOnAccentPrimaryColor) :
+                           Theme.foregroundOnAccentPrimaryColor
         Behavior on color {
             ColorAnimation {
                 duration: Theme.colorAnimationDuration
@@ -75,6 +76,7 @@ T.SpinBox {
     }
 
     up.indicator: ButtonRectangle {
+        id: upIndicator
         control: control
         flat: true
         checked: false
@@ -89,8 +91,8 @@ T.SpinBox {
         radius: 1
         ColorImage {
             anchors.centerIn: parent
-            color: !enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                   Theme.foregroundPrimaryColor
+            readonly property color baseColor: upIndicator.hasAccentBackground ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor
+            color: !enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) : baseColor
             sourceSize.width: 12
             sourceSize.height: 12
             source: "image://fluent-system-icons/chevron_up?size=12"
@@ -104,6 +106,7 @@ T.SpinBox {
     }
 
     down.indicator: ButtonRectangle {
+        id: downIndicator
         control: control
         flat: true
         checked: false
@@ -118,8 +121,8 @@ T.SpinBox {
         radius: 1
         ColorImage {
             anchors.centerIn: parent
-            color: !enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                   Theme.foregroundPrimaryColor
+            readonly property color baseColor: downIndicator.hasAccentBackground ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor
+            color: !enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) : baseColor
             sourceSize.width: 12
             sourceSize.height: 12
             source: "image://fluent-system-icons/chevron_down?size=12"

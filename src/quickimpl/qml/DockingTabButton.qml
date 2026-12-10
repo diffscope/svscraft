@@ -29,7 +29,12 @@ ToolButton {
         radius: control.compactLayout ? 0 : 4
     }
 
-    readonly property color labelColor: !enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundColor(ThemedItem.foregroundLevel)) : down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundColor(ThemedItem.foregroundLevel)) : hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundColor(ThemedItem.foregroundLevel)) : Theme.foregroundColor(ThemedItem.foregroundLevel)
+    readonly property color baseLabelColor: Theme.foregroundColor(ThemedItem.foregroundLevel,
+                                                                  control.background instanceof ButtonRectangle && control.background.hasAccentBackground)
+    readonly property color labelColor: !enabled ? Theme.foregroundDisabledColorChange.apply(baseLabelColor) :
+                                        down ? Theme.foregroundPressedColorChange.apply(baseLabelColor) :
+                                        hovered ? Theme.foregroundHoveredColorChange.apply(baseLabelColor) :
+                                        baseLabelColor
     readonly property font labelFont: compactLayout ? GlobalHelper.fontWithPixelSize(font, 10) : font
 
     Binding {

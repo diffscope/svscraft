@@ -127,13 +127,17 @@ Popup {
         onClicked: () => {
             popup.accept()
         }
-        property color _titleColor: itemDelegate.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-            itemDelegate.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                Theme.foregroundPrimaryColor
-        property color _subtitleColor: itemDelegate.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundSecondaryColor) :
-            itemDelegate.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundSecondaryColor) :
-                Theme.foregroundSecondaryColor
-        property color _tagColor: itemDelegate.highlighted ? Theme.foregroundPrimaryColor : Theme.accentColor
+        function effectiveTextColor(baseColor: color): color {
+            if (itemDelegate.down)
+                return Theme.foregroundPressedColorChange.apply(baseColor)
+            if (itemDelegate.hovered)
+                return Theme.foregroundHoveredColorChange.apply(baseColor)
+            return baseColor
+        }
+
+        property color _titleColor: effectiveTextColor(Theme.foregroundColor(SVS.FL_Primary, itemDelegate.hasAccentBackground))
+        property color _subtitleColor: effectiveTextColor(Theme.foregroundColor(SVS.FL_Secondary, itemDelegate.hasAccentBackground))
+        property color _tagColor: itemDelegate.hasAccentBackground ? Theme.foregroundOnAccentPrimaryColor : Theme.accentColor
         Behavior on _titleColor {
             ColorAnimation {
                 duration: Theme.colorAnimationDuration
@@ -183,7 +187,7 @@ Popup {
                             Layout.fillWidth: true
                             clip: width < implicitWidth
                             font: popup.font
-                            text: CommandPaletteHelper.highlightString(itemDelegate.model.title ?? "", popup.filterText, Theme.highlightColor)
+                            text: CommandPaletteHelper.highlightString(itemDelegate.model.title ?? "", popup.filterText, Theme.highlightColor, Theme.foregroundOnAccentPrimaryColor)
                             color: itemDelegate._titleColor
                             textFormat: Qt.RichText
                         }
@@ -194,7 +198,7 @@ Popup {
                         visible: text !== ""
                         clip: width < implicitWidth
                         font: popup.font
-                        text: CommandPaletteHelper.highlightString(itemDelegate.model.detail ?? "", popup.filterText, Theme.highlightColor)
+                        text: CommandPaletteHelper.highlightString(itemDelegate.model.detail ?? "", popup.filterText, Theme.highlightColor, Theme.foregroundOnAccentSecondaryColor)
                         color: itemDelegate._subtitleColor
                         textFormat: Qt.RichText
                     }
@@ -210,6 +214,7 @@ Popup {
                 }
                 Switch {
                     id: checkState
+                    ThemedItem.foregroundLevel: itemDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                     visible: !!itemDelegate.model.checkable
                     checked: !!itemDelegate.model.checked
                     text: checked ? qsTr("On") : qsTr("Off")
@@ -239,7 +244,7 @@ Popup {
                             anchors.centerIn: parent
                             font: popup.font
                             text: modelData
-                            color: itemDelegate._titleColor
+                            color: itemDelegate.effectiveTextColor(Theme.foregroundPrimaryColor)
                         }
                     }
                 }
@@ -255,7 +260,7 @@ Popup {
             Text {
                 font: popup.font
                 visible: text !== ""
-                text: CommandPaletteHelper.highlightString(itemDelegate.model.subtitle || "", popup.filterText, Theme.highlightColor)
+                text: CommandPaletteHelper.highlightString(itemDelegate.model.subtitle || "", popup.filterText, Theme.highlightColor, Theme.foregroundOnAccentSecondaryColor)
                 color: itemDelegate._subtitleColor
                 textFormat: Qt.RichText
             }

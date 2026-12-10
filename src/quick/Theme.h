@@ -57,6 +57,8 @@ namespace SVS {
 
         Q_PROPERTY(QColor foregroundPrimaryColor READ foregroundPrimaryColor WRITE setForegroundPrimaryColor RESET resetForegroundPrimaryColor NOTIFY foregroundPrimaryColorChanged)
         Q_PROPERTY(QColor foregroundSecondaryColor READ foregroundSecondaryColor WRITE setForegroundSecondaryColor RESET resetForegroundSecondaryColor NOTIFY foregroundSecondaryColorChanged)
+        Q_PROPERTY(QColor foregroundOnAccentPrimaryColor READ foregroundOnAccentPrimaryColor WRITE setForegroundOnAccentPrimaryColor RESET resetForegroundOnAccentPrimaryColor NOTIFY foregroundOnAccentPrimaryColorChanged)
+        Q_PROPERTY(QColor foregroundOnAccentSecondaryColor READ foregroundOnAccentSecondaryColor WRITE setForegroundOnAccentSecondaryColor RESET resetForegroundOnAccentSecondaryColor NOTIFY foregroundOnAccentSecondaryColorChanged)
         Q_PROPERTY(QColor linkColor READ linkColor WRITE setLinkColor RESET resetLinkColor NOTIFY linkColorChanged)
 
         Q_PROPERTY(QColor navigationColor READ navigationColor WRITE setNavigationColor RESET resetNavigationColor NOTIFY navigationColorChanged)
@@ -162,6 +164,14 @@ namespace SVS {
         QColor foregroundSecondaryColor() const;
         void setForegroundSecondaryColor(const QColor &foregroundSecondaryColor);
         void resetForegroundSecondaryColor();
+
+        QColor foregroundOnAccentPrimaryColor() const;
+        void setForegroundOnAccentPrimaryColor(const QColor &foregroundOnAccentPrimaryColor);
+        void resetForegroundOnAccentPrimaryColor();
+
+        QColor foregroundOnAccentSecondaryColor() const;
+        void setForegroundOnAccentSecondaryColor(const QColor &foregroundOnAccentSecondaryColor);
+        void resetForegroundOnAccentSecondaryColor();
 
         QColor linkColor() const;
         void setLinkColor(const QColor &linkColor);
@@ -269,6 +279,8 @@ namespace SVS {
         void paneSeparatorColorChanged();
         void foregroundPrimaryColorChanged();
         void foregroundSecondaryColorChanged();
+        void foregroundOnAccentPrimaryColorChanged();
+        void foregroundOnAccentSecondaryColorChanged();
         void linkColorChanged();
         void navigationColorChanged();
         void shadowColorChanged();

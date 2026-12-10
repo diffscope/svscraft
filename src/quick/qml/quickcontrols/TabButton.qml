@@ -37,12 +37,17 @@ T.TabButton {
     padding: 6
     horizontalPadding: 8
     spacing: 4
+    readonly property bool _onAccent: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+
+    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._onAccent)
+    readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
+                                              control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
+                                              control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
+                                              _baseForegroundColor
+
     icon.width: 16
     icon.height: 16
-    icon.color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                Theme.foregroundPrimaryColor
+    icon.color: control._foregroundColor
     Behavior on icon.color {
         ColorAnimation {
             duration: Theme.colorAnimationDuration
@@ -65,10 +70,7 @@ T.TabButton {
         text: control.text
         font: control.font
 
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-               Theme.foregroundPrimaryColor
+        color: control._foregroundColor
 
         Behavior on color {
             ColorAnimation {
@@ -83,11 +85,17 @@ T.TabButton {
         flat: true
         implicitWidth: 64
         implicitHeight: 20
-        property color _baseColor: control.checked && control.ThemedItem.tabIndicator === SVS.TI_Fill ? Theme.accentColor : Qt.rgba(Theme.buttonColor.r, Theme.buttonColor.g, Theme.buttonColor.b, 0)
-        color: !control.enabled ? _baseColor.a ? Theme.controlDisabledColorChange.apply(_baseColor) : _baseColor :
-               control.down ? _baseColor.a ? Theme.controlPressedColorChange.apply(_baseColor) : Theme.controlPressedColorChange.apply(Theme.buttonColor) :
-               control.hovered? _baseColor.a ? Theme.controlHoveredColorChange.apply(_baseColor) : Theme.controlHoveredColorChange.apply(Theme.buttonColor) :
-               _baseColor
+        hasAccentBackground: control.checked && control.ThemedItem.tabIndicator === SVS.TI_Fill
+        color: {
+            const fillColor = hasAccentBackground ? Theme.accentColor : Theme.buttonColor
+            if (!control.enabled)
+                return hasAccentBackground ? Theme.controlDisabledColorChange.apply(fillColor) : "transparent"
+            if (control.down)
+                return Theme.controlPressedColorChange.apply(fillColor)
+            if (control.hovered)
+                return Theme.controlHoveredColorChange.apply(fillColor)
+            return hasAccentBackground ? fillColor : "transparent"
+        }
         radius: 4
 
         Rectangle {
@@ -101,8 +109,8 @@ T.TabButton {
             width: control.ThemedItem.tabIndicator === SVS.TI_Top || control.ThemedItem.tabIndicator === SVS.TI_Bottom ? parent.width * 0.75 : 2
             height: control.ThemedItem.tabIndicator === SVS.TI_Left || control.ThemedItem.tabIndicator === SVS.TI_Right ? parent.height * 0.75 : 2
             radius: 1
-            property color _baseColor: control.checked ? Theme.accentColor : "transparent"
-            color: !control.enabled && _baseColor.a ? Theme.controlDisabledColorChange.apply(_baseColor) : _baseColor
+            color: !control.checked ? "transparent" :
+                   !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) : Theme.accentColor
             Behavior on color {
                 ColorAnimation {
                     duration: Theme.colorAnimationDuration

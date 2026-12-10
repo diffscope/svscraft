@@ -54,6 +54,8 @@ namespace SVS {
             {"paneSeparatorColor" , QVariant::fromValue(QColor(0x343538))},
             {"foregroundPrimaryColor", QVariant::fromValue(QColor(0xdadada))},
             {"foregroundSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0dadada))},
+            {"foregroundOnAccentPrimaryColor", QVariant::fromValue(QColor(0xfcfcfc))},
+            {"foregroundOnAccentSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0fcfcfc))},
             {"linkColor", QVariant::fromValue(QColor(0x5566ff))},
             {"navigationColor", QVariant::fromValue(QColor(0xffffff))},
             {"shadowColor", QVariant::fromValue(QColor(0x101113))},

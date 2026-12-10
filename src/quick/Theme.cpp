@@ -102,6 +102,8 @@ namespace SVS {
 
         connect(this, &Theme::foregroundPrimaryColorChanged, this, &Theme::foregroundColorChanged);
         connect(this, &Theme::foregroundSecondaryColorChanged, this, &Theme::foregroundColorChanged);
+        connect(this, &Theme::foregroundOnAccentPrimaryColorChanged, this, &Theme::foregroundColorChanged);
+        connect(this, &Theme::foregroundOnAccentSecondaryColorChanged, this, &Theme::foregroundColorChanged);
 
         connect(this, &Theme::splitterColorChanged, this, &Theme::dividerStrokeColorChanged);
         connect(this, &Theme::borderColorChanged, this, &Theme::dividerStrokeColorChanged);
@@ -138,6 +140,8 @@ namespace SVS {
 
     IMPLEMENTATION(foregroundPrimaryColor, foregroundPrimaryColor, setForegroundPrimaryColor, resetForegroundPrimaryColor)
     IMPLEMENTATION(foregroundSecondaryColor, foregroundSecondaryColor, setForegroundSecondaryColor, resetForegroundSecondaryColor)
+    IMPLEMENTATION(foregroundOnAccentPrimaryColor, foregroundOnAccentPrimaryColor, setForegroundOnAccentPrimaryColor, resetForegroundOnAccentPrimaryColor)
+    IMPLEMENTATION(foregroundOnAccentSecondaryColor, foregroundOnAccentSecondaryColor, setForegroundOnAccentSecondaryColor, resetForegroundOnAccentSecondaryColor)
     IMPLEMENTATION(linkColor, linkColor, setLinkColor, resetLinkColor)
 
     IMPLEMENTATION(navigationColor, navigationColor, setNavigationColor, resetNavigationColor)

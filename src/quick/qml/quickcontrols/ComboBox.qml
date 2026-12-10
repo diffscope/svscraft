@@ -82,7 +82,8 @@ T.ComboBox {
                Theme.foregroundPrimaryColor
         selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) :
                         Theme.accentColor
-        selectedTextColor: color
+        selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundOnAccentPrimaryColor) :
+                           Theme.foregroundOnAccentPrimaryColor
 
         enabled: control.editable
         autoScroll: control.editable

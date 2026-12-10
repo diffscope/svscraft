@@ -48,6 +48,7 @@ T.Switch {
     }
 
     indicator: ButtonRectangle {
+        id: indicatorRect
         control: control
         flat: false
         visualFocus: false
@@ -65,10 +66,11 @@ T.Switch {
             height: parent.height - 4
             anchors.verticalCenter: parent.verticalCenter
             radius: height / 2
-            color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                   control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                   control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                   Theme.foregroundPrimaryColor
+            readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, indicatorRect.hasAccentBackground)
+            color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) :
+                   control.down ? Theme.foregroundPressedColorChange.apply(baseColor) :
+                   control.hovered ? Theme.foregroundHoveredColorChange.apply(baseColor) :
+                   baseColor
             Behavior on color {
                 ColorAnimation {
                     duration: Theme.colorAnimationDuration
@@ -91,8 +93,8 @@ T.Switch {
 
         text: control.text
         font: control.font
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-            Theme.foregroundPrimaryColor
+        readonly property color baseColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel)
+        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) : baseColor
 
         Behavior on color {
             ColorAnimation {

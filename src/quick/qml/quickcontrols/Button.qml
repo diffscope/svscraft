@@ -48,12 +48,15 @@ T.Button {
              : SVS.CT_Normal
     }
 
+    readonly property color _baseForegroundColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.background instanceof ButtonRectangle && control.background.hasAccentBackground)
+    readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
+                                              control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
+                                              control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
+                                              _baseForegroundColor
+
     icon.width: 16
     icon.height: 16
-    icon.color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) :
-                control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) :
-                control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) :
-                Theme.foregroundColor(control.ThemedItem.foregroundLevel)
+    icon.color: control._foregroundColor
     Behavior on icon.color {
         ColorAnimation {
             duration: Theme.colorAnimationDuration
@@ -74,10 +77,7 @@ T.Button {
         text: control.text
         font: control.font
 
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) :
-               control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) :
-               control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) :
-               Theme.foregroundColor(control.ThemedItem.foregroundLevel)
+        color: control._foregroundColor
 
         Behavior on color {
             ColorAnimation {

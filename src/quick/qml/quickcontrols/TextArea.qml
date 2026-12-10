@@ -39,7 +39,8 @@ T.TextArea {
            Theme.foregroundPrimaryColor
     selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) :
                     Theme.accentColor
-    selectedTextColor: color
+    selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundOnAccentPrimaryColor) :
+                       Theme.foregroundOnAccentPrimaryColor
     placeholderTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundSecondaryColor) :
                           Theme.foregroundSecondaryColor
     verticalAlignment: Text.AlignTop

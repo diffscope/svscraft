@@ -36,12 +36,17 @@ T.ItemDelegate {
 
     font: Theme.font
 
+    readonly property bool hasAccentBackground: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+
+    readonly property color _baseForegroundColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.hasAccentBackground)
+    readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
+                                              control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
+                                              control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
+                                              _baseForegroundColor
+
     icon.width: 16
     icon.height: 16
-    icon.color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                Theme.foregroundPrimaryColor
+    icon.color: control._foregroundColor
     Behavior on icon.color {
         ColorAnimation {
             duration: Theme.colorAnimationDuration
@@ -62,10 +67,7 @@ T.ItemDelegate {
         icon: control.icon
         text: control.text
         font: control.font
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-               Theme.foregroundPrimaryColor
+        color: control._foregroundColor
         Behavior on color {
             ColorAnimation {
                 duration: Theme.colorAnimationDuration
@@ -79,11 +81,17 @@ T.ItemDelegate {
         flat: true
         implicitWidth: 100
         implicitHeight: 28
-        property color _baseColor: control.highlighted ? Theme.accentColor : Theme.buttonColor
-        color: !control.enabled ? control.ThemedItem.flat ? "transparent" : Theme.controlDisabledColorChange.apply(_baseColor) :
-               control.down && control.enabled ? Theme.controlPressedColorChange.apply(_baseColor) :
-               control.hovered && control.enabled ? Theme.controlHoveredColorChange.apply(_baseColor) :
-                   control.highlighted ? Theme.accentColor : control.ThemedItem.flat ? "transparent" : Theme.buttonColor
+        hasAccentBackground: control.highlighted && (control.enabled || !control.ThemedItem.flat)
+        readonly property color fillColor: control.highlighted ? Theme.accentColor : Theme.buttonColor
+        color: {
+            if (!control.enabled)
+                return control.ThemedItem.flat ? "transparent" : Theme.controlDisabledColorChange.apply(fillColor)
+            if (control.down)
+                return Theme.controlPressedColorChange.apply(fillColor)
+            if (control.hovered)
+                return Theme.controlHoveredColorChange.apply(fillColor)
+            return control.highlighted || !control.ThemedItem.flat ? fillColor : "transparent"
+        }
         radius: 4
     }
 }

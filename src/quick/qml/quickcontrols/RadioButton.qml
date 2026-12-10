@@ -49,6 +49,7 @@ T.RadioButton {
     }
 
     indicator: ButtonRectangle {
+        id: indicatorRect
         control: control
         flat: false
         visualFocus: false
@@ -66,7 +67,7 @@ T.RadioButton {
             height: parent.height / 2
             anchors.centerIn: parent
             radius: height / 2
-            property color _baseColor: control.checked ? Theme.foregroundPrimaryColor : "transparent"
+            property color _baseColor: control.checked ? Theme.foregroundColor(SVS.FL_Primary, indicatorRect.hasAccentBackground) : "transparent"
             color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseColor) :
                    _baseColor
             Behavior on color {
@@ -84,8 +85,8 @@ T.RadioButton {
 
         text: control.text
         font: control.font
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-            Theme.foregroundPrimaryColor
+        readonly property color baseColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel)
+        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) : baseColor
 
         Behavior on color {
             ColorAnimation {

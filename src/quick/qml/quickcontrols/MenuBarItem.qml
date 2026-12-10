@@ -46,12 +46,17 @@ T.MenuBarItem {
 
     font: Theme.font
 
+    readonly property bool _onAccent: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+
+    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._onAccent)
+    readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
+                                              control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
+                                              control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
+                                              _baseForegroundColor
+
     icon.width: 16
     icon.height: 16
-    icon.color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                Theme.foregroundPrimaryColor
+    icon.color: control._foregroundColor
     Behavior on icon.color {
         ColorAnimation {
             duration: Theme.colorAnimationDuration
@@ -72,10 +77,7 @@ T.MenuBarItem {
         text: control.text
         font: control.font
 
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-               Theme.foregroundPrimaryColor
+        color: control._foregroundColor
 
         Behavior on color {
             ColorAnimation {
@@ -88,13 +90,14 @@ T.MenuBarItem {
     background: ButtonRectangle {
         control: control
         flat: true
+        hasAccentBackground: control.enabled && (control.down || control.hovered || (control.menu?.visible ?? false))
         checked: false
 
         implicitWidth: 24
         implicitHeight: 24
         color: !control.enabled ? "transparent" :
                control.down && control.enabled ? Theme.controlPressedColorChange.apply(Theme.accentColor) :
-               (control.hovered || control.menu?.visible) && control.enabled ? Theme.controlHoveredColorChange.apply(Theme.accentColor) :
+               hasAccentBackground ? Theme.controlHoveredColorChange.apply(Theme.accentColor) :
                "transparent"
         radius: 4
     }

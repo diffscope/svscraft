@@ -37,12 +37,19 @@ T.MenuItem {
 
     font: Theme.font
 
+    readonly property bool _onAccent: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+
+    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._onAccent)
+    readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
+                                              control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
+                                              control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
+                                              _baseForegroundColor
+
+    readonly property color _baseSecondaryColor: Theme.foregroundColor(SVS.FL_Secondary, control._onAccent)
+
     icon.width: 16
     icon.height: 16
-    icon.color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                Theme.foregroundPrimaryColor
+    icon.color: control._foregroundColor
     Behavior on icon.color {
         ColorAnimation {
             duration: Theme.colorAnimationDuration
@@ -85,10 +92,7 @@ T.MenuItem {
         icon: control.icon
         text: control.text
         font: control.font
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-               Theme.foregroundPrimaryColor
+        color: control._foregroundColor
         Behavior on color {
             ColorAnimation {
                 duration: Theme.colorAnimationDuration
@@ -106,10 +110,7 @@ T.MenuItem {
         sourceSize.width: 12
         sourceSize.height: 12
         source: control.checkable ? "image://fluent-system-icons/checkmark?size=12" : ""
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-               control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-               Theme.foregroundPrimaryColor
+        color: control._foregroundColor
         Behavior on color {
             ColorAnimation {
                 duration: Theme.colorAnimationDuration
@@ -134,10 +135,10 @@ T.MenuItem {
             text: keySequenceShortcutHelper.nativeText
             visible: !control.subMenu
             font: control.font
-            color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundSecondaryColor) :
-                   control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundSecondaryColor) :
-                   control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundSecondaryColor) :
-                   Theme.foregroundSecondaryColor
+            color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(control._baseSecondaryColor) :
+                   control.down ? Theme.foregroundPressedColorChange.apply(control._baseSecondaryColor) :
+                   control.hovered ? Theme.foregroundHoveredColorChange.apply(control._baseSecondaryColor) :
+                   control._baseSecondaryColor
             Behavior on color {
                 ColorAnimation {
                     duration: Theme.colorAnimationDuration
@@ -155,10 +156,7 @@ T.MenuItem {
             sourceSize.width: 12
             sourceSize.height: 12
             source: control.subMenu ? "image://fluent-system-icons/chevron_right?size=12" : ""
-            color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                   control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                   control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                   Theme.foregroundPrimaryColor
+            color: control._foregroundColor
             Behavior on color {
                 ColorAnimation {
                     duration: Theme.colorAnimationDuration
@@ -172,6 +170,7 @@ T.MenuItem {
     background: ButtonRectangle {
         control: control
         flat: true
+        hasAccentBackground: control.enabled && (control.down || control.hovered || (control.subMenu?.visible ?? false))
         checked: false
 
         implicitWidth: 200
@@ -180,7 +179,7 @@ T.MenuItem {
         height: control.height
         color: !control.enabled ? Theme.buttonColor :
                control.down ? Theme.controlPressedColorChange.apply(Theme.accentColor) :
-               control.hovered || control.subMenu?.visible ? Theme.controlHoveredColorChange.apply(Theme.accentColor) :
+               hasAccentBackground ? Theme.controlHoveredColorChange.apply(Theme.accentColor) :
                Theme.buttonColor
         radius: 2
     }

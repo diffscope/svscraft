@@ -38,12 +38,16 @@ QtObject {
     }
 
     function foregroundColor(theme) {
-        return (foregroundLevel) => {
+        return (foregroundLevel, onAccent = false) => {
             switch (foregroundLevel) {
                 case SVS.FL_Primary:
-                    return theme.foregroundPrimaryColor
+                    return onAccent ? theme.foregroundOnAccentPrimaryColor : theme.foregroundPrimaryColor
                 case SVS.FL_Secondary:
-                    return theme.foregroundSecondaryColor
+                    return onAccent ? theme.foregroundOnAccentSecondaryColor : theme.foregroundSecondaryColor
+                case SVS.FL_OnAccentPrimary:
+                    return theme.foregroundOnAccentPrimaryColor
+                case SVS.FL_OnAccentSecondary:
+                    return theme.foregroundOnAccentSecondaryColor
             }
             return undefined
         }

@@ -28,6 +28,7 @@ import SVSCraft.UIComponents
 
 Popup {
     id: popup
+    readonly property bool _onAccent: popup.ThemedItem.controlType !== SVS.CT_Normal
     property QtObject icon: QtObject {
         property string name: ""
         property url source: popup.ThemedItem.controlType === SVS.CT_Normal ?
@@ -40,7 +41,7 @@ Popup {
                 "image://fluent-system-icons/dismiss_circle?style=regular" : ""
         property int width: 16
         property int height: 16
-        property color color: Theme.foregroundPrimaryColor
+        property color color: Theme.foregroundColor(SVS.FL_Primary, popup._onAccent)
         property bool cache: true
     }
     property var title: ""
@@ -152,6 +153,7 @@ Popup {
                     property Label labelItem: Label {
                         id: label
                         text: typeof(popup.title) === "string" ? popup.title : ""
+                        ThemedItem.foregroundLevel: popup._onAccent ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                         horizontalAlignment: Qt.AlignLeft
                         wrapMode: Text.Wrap
                     }
@@ -191,6 +193,7 @@ Popup {
             Layout.fillHeight: true
             property Label labelItem: Label {
                 text: typeof(popup.content) === "string" ? popup.content : ""
+                ThemedItem.foregroundLevel: popup._onAccent ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                 wrapMode: Text.Wrap
             }
             property Label realLabelItem: typeof(popup.content) === "string" ? labelItem : popup.content instanceof Label ? popup.content : null
