@@ -12,7 +12,7 @@
 <context>
     <name>AnnotationPopup</name>
     <message>
-        <location filename="../../src/quick/qml/controls/AnnotationPopup.qml" line="183"/>
+        <location filename="../../src/quick/qml/controls/AnnotationPopup.qml" line="185"/>
         <source>Close</source>
         <translation type="unfinished">Close</translation>
     </message>
@@ -70,23 +70,23 @@
 <context>
     <name>CommandPalette</name>
     <message>
-        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="158"/>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="162"/>
         <source>Expandable</source>
         <translation type="unfinished">Expandable</translation>
     </message>
     <message>
-        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="220"/>
         <source>On</source>
         <translation type="unfinished">On</translation>
     </message>
     <message>
-        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="215"/>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="220"/>
         <source>Off</source>
         <translation type="unfinished">Off</translation>
     </message>
     <message>
-        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="281"/>
-        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="293"/>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="286"/>
+        <location filename="../../src/quick/qml/containers/CommandPalette.qml" line="298"/>
         <source>Current action: </source>
         <translation type="unfinished">Current action: </translation>
     </message>
