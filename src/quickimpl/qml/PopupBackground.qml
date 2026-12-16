@@ -20,48 +20,23 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Effects
-import QtQuick.Controls.impl
 
 import SVSCraft
 import SVSCraft.UIComponents
 
 Item {
     id: backgroundItem
-    property Item shadowItem: null
     property T.Popup control: null
+    RectangularShadow {
+        anchors.fill: backgroundArea
+        radius: backgroundArea.radius
+        color: Theme.shadowColor
+    }
     Rectangle {
         id: backgroundArea
         anchors.fill: parent
-        color: Theme.backgroundColor(control?.ThemedItem.backgroundLevel ?? SVS.BL_Primary)
+        color: Theme.backgroundColor(backgroundItem.control?.ThemedItem.backgroundLevel ?? SVS.BL_Primary)
         border.color: Theme.borderColor
         radius: 4
     }
-    Component {
-        id: shadowComponent
-        MultiEffect {
-            source: backgroundArea
-            anchors.fill: parent
-            shadowEnabled: true
-            shadowColor: Theme.shadowColor
-        }
-    }
-    Component.onCompleted: () => {
-        backgroundItem.shadowItem = shadowComponent.createObject(backgroundItem)
-    }
-    // FIXME
-    Connections {
-        target: control
-        function onAboutToShow() {
-            if (backgroundItem.shadowItem) {
-                backgroundItem.shadowItem.destroy()
-            }
-            backgroundItem.shadowItem = shadowComponent.createObject(backgroundItem)
-        }
-        function onClosed() {
-            if (backgroundItem.shadowItem) {
-                backgroundItem.shadowItem.destroy()
-            }
-        }
-    }
-
 }
