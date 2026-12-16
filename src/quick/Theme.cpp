@@ -86,29 +86,31 @@ namespace SVS {
     AttachedPropertyPropagatorProperties *Theme::properties() const {
         return d.data();
     }
+    void Theme::propertyValueChanged(const QString &property) {
+        if (property == QLatin1String("buttonColor") ||
+            property == QLatin1String("accentColor") ||
+            property == QLatin1String("warningColor") ||
+            property == QLatin1String("errorColor")) {
+            Q_EMIT controlColorChanged();
+        } else if (property == QLatin1String("backgroundPrimaryColor") ||
+                   property == QLatin1String("backgroundSecondaryColor") ||
+                   property == QLatin1String("backgroundTertiaryColor") ||
+                   property == QLatin1String("backgroundQuaternaryColor")) {
+            Q_EMIT backgroundColorChanged();
+        } else if (property == QLatin1String("foregroundPrimaryColor") ||
+                   property == QLatin1String("foregroundSecondaryColor") ||
+                   property == QLatin1String("foregroundOnAccentPrimaryColor") ||
+                   property == QLatin1String("foregroundOnAccentSecondaryColor")) {
+            Q_EMIT foregroundColorChanged();
+        } else if (property == QLatin1String("splitterColor") ||
+                   property == QLatin1String("borderColor")) {
+            Q_EMIT dividerStrokeColorChanged();
+        }
+    }
     Theme::Theme(QObject *parent) : AttachedPropertyPropagator(parent), d(new ThemePrivate(this)) {
         initialize();
-        Theme::properties()->inheritAll();
-
-        connect(this, &Theme::buttonColorChanged, this, &Theme::controlColorChanged);
-        connect(this, &Theme::accentColorChanged, this, &Theme::controlColorChanged);
-        connect(this, &Theme::warningColorChanged, this, &Theme::controlColorChanged);
-        connect(this, &Theme::errorColorChanged, this, &Theme::controlColorChanged);
-
-        connect(this, &Theme::backgroundPrimaryColorChanged, this, &Theme::backgroundColorChanged);
-        connect(this, &Theme::backgroundSecondaryColorChanged, this, &Theme::backgroundColorChanged);
-        connect(this, &Theme::backgroundTertiaryColorChanged, this, &Theme::backgroundColorChanged);
-        connect(this, &Theme::backgroundQuaternaryColorChanged, this, &Theme::backgroundColorChanged);
-
-        connect(this, &Theme::foregroundPrimaryColorChanged, this, &Theme::foregroundColorChanged);
-        connect(this, &Theme::foregroundSecondaryColorChanged, this, &Theme::foregroundColorChanged);
-        connect(this, &Theme::foregroundOnAccentPrimaryColorChanged, this, &Theme::foregroundColorChanged);
-        connect(this, &Theme::foregroundOnAccentSecondaryColorChanged, this, &Theme::foregroundColorChanged);
-
-        connect(this, &Theme::splitterColorChanged, this, &Theme::dividerStrokeColorChanged);
-        connect(this, &Theme::borderColorChanged, this, &Theme::dividerStrokeColorChanged);
     }
-    Theme::Theme(QPrivateSignal) : d(new ThemePrivate(this)) {
+    Theme::Theme(QPrivateSignal) : d(new ThemePrivate(this, ThemePrivate::DefaultTag{})) {
         initialize();
     }
     Theme::~Theme() = default;

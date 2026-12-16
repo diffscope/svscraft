@@ -51,6 +51,9 @@ namespace SVS {
 
     protected:
         virtual AttachedPropertyPropagatorProperties *properties() const = 0;
+        virtual void propertyValueChanged(const QString &property) {
+            Q_UNUSED(property)
+        }
         void attachedParentChange(QQuickAttachedPropertyPropagator *newParent, QQuickAttachedPropertyPropagator *oldParent) override;
     };
 

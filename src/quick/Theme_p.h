@@ -35,9 +35,14 @@ namespace SVS {
 
     class ThemePrivate : public AttachedPropertyPropagatorProperties {
     public:
+        struct DefaultTag {};
         static Theme defaultTheme;
 
-        inline explicit ThemePrivate(Theme *theme) : AttachedPropertyPropagatorProperties(theme, defaultTheme.properties(), {
+        inline explicit ThemePrivate(Theme *theme)
+            : AttachedPropertyPropagatorProperties(theme, defaultTheme.properties()) {
+        }
+
+        inline ThemePrivate(Theme *theme, DefaultTag) : AttachedPropertyPropagatorProperties(theme, nullptr, {
             {"font", {}},
             {"accentColor", QVariant::fromValue(QColor(0x5566ff))},
             {"warningColor", QVariant::fromValue(QColor(0xCB8743))},

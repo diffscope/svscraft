@@ -77,22 +77,11 @@ namespace SVS {
         inline QVariant getValue(const QString &property) const {
             return m_m.value(property);
         }
-        inline void setValue(const QString &property, const QVariant &value) {
-            m_explicitSetProperties.insert(property);
-            if (QVariant::compare(value, m_m.value(property)) == QPartialOrdering::Equivalent)
-                return;
-            m_m.insert(property, QVariant::fromValue(value));
-            propagateAndNotify(property);
-        }
-        inline void resetValue(const QString &property) {
-            if (m_explicitSetProperties.contains(property)) {
-                m_explicitSetProperties.remove(property);
-                inherit(property);
-            }
-        }
+        void setValue(const QString &property, const QVariant &value);
+        void resetValue(const QString &property);
 
-        void propagateAndNotify(const QString &property) const;
-        void inherit(const QString &property);
+        void propagateAndNotify(const QString &property, quint64 oldSnapshotId = 0) const;
+        void inherit(const QString &property, quint64 parentOldSnapshotId = 0);
         void inheritAll();
 
     private:
@@ -102,6 +91,7 @@ namespace SVS {
         QVariantMap m_m;
         QSet<QString> m_explicitSetProperties;
         QSet<AttachedPropertyPropagator *> m_rootPropagators;
+        quint64 m_snapshotId{};
     };
 
 }

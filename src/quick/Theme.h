@@ -310,6 +310,7 @@ namespace SVS {
 
     protected:
         AttachedPropertyPropagatorProperties *properties() const override;
+        void propertyValueChanged(const QString &property) override;
 
     private:
         friend class ThemePrivate;
