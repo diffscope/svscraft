@@ -25,6 +25,9 @@
 #include <QPointer>
 
 #include <SVSCraftQuick/StatusTextContext.h>
+#include <SVSCraftQuick/Theme.h>
+
+class QQuickToolTipAttached;
 
 namespace SVS {
     class DescriptiveTextAttachedType : public QObject {
@@ -38,16 +41,25 @@ namespace SVS {
     class DescriptiveTextPrivate {
         Q_DECLARE_PUBLIC(DescriptiveText)
     public:
-        DescriptiveText *q_ptr;
-        QQuickItem *item;
+        DescriptiveText *q_ptr{};
+        QQuickItem *item{};
         bool activated = false;
         bool bindAccessibleDescription = false;
+        bool toolTipOwned = false;
+        bool accessibleOwned = false;
+        QString savedAccessibleDescription;
         QString toolTip;
         QString statusTip;
         QString contextHelpTip;
 
         QPointer<StatusTextContext> statusContext;
         QPointer<StatusTextContext> contextHelpContext;
+        QPointer<QQuickToolTipAttached> toolTipAttached;
+        QPointer<Theme> themeAttached;
+
+        void ensureStatusContexts();
+        void updateToolTip();
+        void updateAccessibleDescription();
     };
 }
 
