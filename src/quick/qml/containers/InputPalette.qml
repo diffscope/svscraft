@@ -72,7 +72,7 @@ Popup {
             Layout.fillWidth: true
             placeholderText: popup.placeholderText
             ThemedItem.controlType: popup.status
-            Keys.onReturnPressed: () => {
+            onAccepted: () => {
                 if (!popup.acceptable) {
                     GlobalHelper.beep()
                     popup.attemptingAcceptButFailed()

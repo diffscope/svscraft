@@ -298,7 +298,7 @@ Popup {
                     Accessible.announce(qsTr("Current action: ") + listView.currentItem.Accessible.name + "\n" + listView.currentItem.Accessible.description, Accessible.Polite)
                 }
             }
-            Keys.onReturnPressed: () => {
+            onAccepted: () => {
                 if (popup.currentIndex === -1)
                     return
                 popup.accept()

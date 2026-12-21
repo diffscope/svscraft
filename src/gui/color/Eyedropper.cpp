@@ -175,7 +175,7 @@ namespace SVS {
             if (keyEvent->key() == Qt::Key_Escape) {
                 d->destroyWindows();
                 emit colorPicked({});
-            } else if (keyEvent->key() == Qt::Key_Return) {
+            } else if (keyEvent->key() == Qt::Key_Return || keyEvent->key() == Qt::Key_Enter) {
                 d->destroyWindows();
                 emit colorPicked(d->color);
             }
