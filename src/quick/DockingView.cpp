@@ -13,6 +13,7 @@
 
 #include <SVSCraftQuick/DockingContext.h>
 #include <SVSCraftQuick/DockingGroup.h>
+#include <SVSCraftQuick/DockingHost.h>
 #include <SVSCraftQuick/DockingLayout.h>
 #include <SVSCraftQuick/DockingPanel.h>
 #include <SVSCraftQuick/DockingSplit.h>

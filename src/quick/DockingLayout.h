@@ -10,11 +10,6 @@
 
 #include <SVSCraftQuick/DockingTypes.h>
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingHost.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingNode.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingGroup.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingPanel.h>)
-
 namespace SVS {
     class DockingGroup;
     class DockingHost;

@@ -11,9 +11,6 @@
 
 #include <SVSCraftQuick/SVSCraftQuickGlobal.h>
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingLayout.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingSplit.h>)
-
 namespace SVS {
     class DockingLayout;
     class DockingNodePrivate;

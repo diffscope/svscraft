@@ -7,8 +7,6 @@
 #include <SVSCraftQuick/DockingNode.h>
 #include <SVSCraftQuick/DockingTypes.h>
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingPanel.h>)
-
 namespace SVS {
     class DockingPanel;
     class DockingGroupPrivate;

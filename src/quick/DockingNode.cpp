@@ -5,6 +5,7 @@
 #include "DockingNode_p.h"
 
 #include <SVSCraftQuick/DockingLayout.h>
+#include <SVSCraftQuick/DockingSplit.h>
 
 namespace SVS {
     DockingNode::DockingNode(Kind kind, const QString &id, DockingLayout *layout) : QObject(layout), d_ptr(new DockingNodePrivate) {

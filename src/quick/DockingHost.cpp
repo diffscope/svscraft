@@ -4,6 +4,7 @@
 #include "DockingHost.h"
 #include "DockingHost_p.h"
 
+#include <QQuickWindow>
 #include <QUuid>
 
 #include <SVSCraftQuick/DockingContext.h>

@@ -7,6 +7,7 @@
 #include <SVSCraftQuick/DockingGroup.h>
 #include <SVSCraftQuick/DockingHost.h>
 #include <SVSCraftQuick/DockingLayout.h>
+#include <SVSCraftQuick/DockingPanel.h>
 
 namespace SVS {
     DockingRequest::DockingRequest(DockingContext *context, DockingPanel *panel, const DockingPlacement &at, bool floating) : QObject(context), d_ptr(new DockingRequestPrivate) {

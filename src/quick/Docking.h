@@ -11,12 +11,6 @@
 
 class QQuickWindow;
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingPanel.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingGroup.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingHost.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingContext.h>)
-Q_MOC_INCLUDE(<QQuickWindow>)
-
 namespace SVS {
     class DockingPanel;
     class DockingGroup;

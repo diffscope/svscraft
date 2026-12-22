@@ -12,8 +12,6 @@
 class QQuickDragAttached;
 class QQuickItem;
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingContext.h>)
-
 namespace SVS {
     class DockingContext;
     class DockingPanel;

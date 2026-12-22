@@ -14,6 +14,7 @@
 #include <SVSCraftQuick/DockingContext.h>
 #include <SVSCraftQuick/DockingGroup.h>
 #include <SVSCraftQuick/DockingHost.h>
+#include <SVSCraftQuick/DockingNode.h>
 #include <SVSCraftQuick/DockingPanel.h>
 #include <SVSCraftQuick/DockingSplit.h>
 #include <SVSCraftQuick/private/DockingGroup_p.h>

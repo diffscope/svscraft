@@ -8,6 +8,7 @@
 
 #include <QPolygonF>
 
+#include <SVSCraftQuick/DockingGroup.h>
 #include <SVSCraftQuick/DockingHost.h>
 #include <SVSCraftQuick/DockingLayout.h>
 #include <SVSCraftQuick/DockingPanel.h>

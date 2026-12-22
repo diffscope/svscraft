@@ -9,8 +9,6 @@
 
 #include <SVSCraftQuick/DockingTypes.h>
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingGroup.h>)
-
 namespace SVS {
     class DockingGroup;
     class DockingGroupViewPrivate;

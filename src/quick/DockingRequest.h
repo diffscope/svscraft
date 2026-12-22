@@ -9,9 +9,6 @@
 
 #include <SVSCraftQuick/DockingTypes.h>
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingPanel.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingHost.h>)
-
 namespace SVS {
     class DockingContext;
     class DockingPanel;

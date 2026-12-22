@@ -11,6 +11,7 @@
 #include <SVSCraftQuick/DockingGroup.h>
 #include <SVSCraftQuick/DockingHost.h>
 #include <SVSCraftQuick/DockingLayout.h>
+#include <SVSCraftQuick/DockingPanel.h>
 
 namespace SVS {
     Docking::Docking(QObject *parent) : QObject(parent), d_ptr(new DockingPrivate) {

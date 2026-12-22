@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cmath>
 
+#include <QQuickItem>
+
 #include <SVSCraftQuick/DockingContext.h>
 #include <SVSCraftQuick/DockingGroup.h>
 

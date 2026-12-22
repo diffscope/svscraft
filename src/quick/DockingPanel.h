@@ -15,10 +15,6 @@
 
 class QQuickItem;
 
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingContext.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingGroup.h>)
-Q_MOC_INCLUDE(<QQuickItem>)
-
 namespace SVS {
     class DockingContext;
     class DockingGroup;
