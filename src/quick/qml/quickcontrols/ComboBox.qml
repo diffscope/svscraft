@@ -25,6 +25,7 @@ import QtQuick.Controls.impl
 
 import SVSCraft
 import SVSCraft.UIComponents
+import SVSCraft.UIComponents.impl
 
 T.ComboBox {
     id: control
@@ -148,10 +149,9 @@ T.ComboBox {
             T.ScrollIndicator.vertical: ScrollIndicator { }
         }
 
-        background: Rectangle {
-            id: backgroundArea
+        background: PopupBackground {
             color: Theme.buttonColor
-            radius: 4
+            borderWidth: 0
         }
     }
 }

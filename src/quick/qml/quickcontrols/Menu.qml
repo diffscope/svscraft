@@ -23,6 +23,7 @@ import QtQuick.Templates as T
 
 import SVSCraft
 import SVSCraft.UIComponents
+import SVSCraft.UIComponents.impl
 
 T.Menu {
     id: control
@@ -61,13 +62,11 @@ T.Menu {
         ScrollIndicator.vertical: ScrollIndicator {}
     }
 
-    background: Rectangle {
-        id: backgroundArea
+    background: PopupBackground {
+        control: control
         implicitWidth: 200
         implicitHeight: 28
         color: Theme.buttonColor
-        border.color: Theme.borderColor
-        radius: 4
     }
 
     T.Overlay.modal: Rectangle {

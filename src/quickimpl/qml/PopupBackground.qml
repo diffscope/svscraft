@@ -27,6 +27,9 @@ import SVSCraft.UIComponents
 Item {
     id: backgroundItem
     property T.Popup control: null
+    property color color: Theme.backgroundColor(backgroundItem.control?.ThemedItem.backgroundLevel ?? SVS.BL_Primary)
+    property color borderColor: Theme.borderColor
+    property real borderWidth: 1
     RectangularShadow {
         anchors.fill: backgroundArea
         radius: backgroundArea.radius
@@ -35,8 +38,9 @@ Item {
     Rectangle {
         id: backgroundArea
         anchors.fill: parent
-        color: Theme.backgroundColor(backgroundItem.control?.ThemedItem.backgroundLevel ?? SVS.BL_Primary)
-        border.color: Theme.borderColor
+        color: backgroundItem.color
+        border.color: backgroundItem.borderColor
+        border.width: backgroundItem.borderWidth
         radius: 4
     }
 }
