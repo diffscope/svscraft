@@ -55,13 +55,13 @@ T.TabBar {
             z: 10
             radius: 4
             border.width: 1
-            border.color: Theme.borderColor
+            border.color: Theme.controlBorderColor
         }
     }
 
     background: Rectangle {
         opacity: control.ThemedItem.flat ? 0 : 1
-        color: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.buttonColor) : Theme.buttonColor
+        color: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.tabBarColor) : Theme.tabBarColor
         radius: 4
     }
 

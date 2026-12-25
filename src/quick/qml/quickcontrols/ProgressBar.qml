@@ -24,7 +24,8 @@ T.ProgressBar {
             id: bar
             anchors.fill: parent
             visible: false
-            readonly property color color: control.ThemedItem.controlType === SVS.CT_Normal ? Theme.foregroundSecondaryColor : Theme.controlColor(control.ThemedItem.controlType)
+            readonly property color _baseColor: control.ThemedItem.controlType === SVS.CT_Normal ? Theme.foregroundSecondaryColor : Theme.controlColor(control.ThemedItem.controlType)
+            readonly property color color: !control.enabled ? Theme.controlDisabledColorChange.apply(_baseColor) : _baseColor
             Rectangle {
                 x: -height
                 height: parent.height
@@ -70,6 +71,6 @@ T.ProgressBar {
         implicitHeight: 6
         height: control.height
         radius: height / 2
-        color: Theme.buttonColor
+        color: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.trackColor) : Theme.trackColor
     }
 }

@@ -22,6 +22,8 @@ import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Controls.impl
 
+import SVSCraft
+import SVSCraft.UIComponents
 import SVSCraft.UIComponents.impl
 
 T.DoubleSpinBox {
@@ -54,10 +56,10 @@ T.DoubleSpinBox {
 
         color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
             Theme.foregroundPrimaryColor
-        selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) :
-            Theme.accentColor
-        selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundOnAccentPrimaryColor) :
-                           Theme.foregroundOnAccentPrimaryColor
+        selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textSelectionColor) :
+            Theme.textSelectionColor
+        selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.accentForegroundPrimaryColor) :
+                           Theme.accentForegroundPrimaryColor
         Behavior on color {
             ColorAnimation {
                 duration: Theme.colorAnimationDuration
@@ -93,7 +95,7 @@ T.DoubleSpinBox {
         radius: 1
         ColorImage {
             anchors.centerIn: parent
-            readonly property color baseColor: upIndicator.hasAccentBackground ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor
+            readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, upIndicator.effectiveControlType)
             color: !enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) : baseColor
             sourceSize.width: 12
             sourceSize.height: 12
@@ -123,7 +125,7 @@ T.DoubleSpinBox {
         radius: 1
         ColorImage {
             anchors.centerIn: parent
-            readonly property color baseColor: downIndicator.hasAccentBackground ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor
+            readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, downIndicator.effectiveControlType)
             color: !enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) : baseColor
             sourceSize.width: 12
             sourceSize.height: 12
@@ -143,7 +145,7 @@ T.DoubleSpinBox {
         border.width: control.activeFocus ? 2 : 1
         color: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textFieldColor) :
             Theme.textFieldColor
-        border.color: control.activeFocus ? Theme.accentColor : Theme.borderColor
+        border.color: control.activeFocus ? Theme.focusBorderColor : Theme.controlBorderColor
         radius: 4
         Behavior on color {
             ColorAnimation {

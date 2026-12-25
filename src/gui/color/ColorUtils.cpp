@@ -24,6 +24,9 @@ namespace SVS {
 
     QColor ColorUtils::selectHighestContrastColor(const QColor &baseColor,
                                                   const QList<QColor> &availableColors) {
+        if (availableColors.isEmpty()) {
+            return {};
+        }
         auto l = toLuminance(baseColor);
         return *std::ranges::max_element(availableColors, [l](const auto &c1, const auto &c2) {
             auto l1 = toLuminance(c1);

@@ -92,7 +92,7 @@ Control {
 
         color: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textFieldColor) :
             Theme.textFieldColor
-        border.color: control.editable && control.contentItem.activeFocus ? Theme.accentColor : control.visualFocus ? Theme.navigationColor : Theme.borderColor
+        border.color: control.editable && control.contentItem.activeFocus ? Theme.focusBorderColor : control.visualFocus ? Theme.navigationColor : Theme.controlBorderColor
         border.width: control.visualFocus || control.editable && control.contentItem.activeFocus ? 2 : 1
         radius: 4
         Behavior on color {

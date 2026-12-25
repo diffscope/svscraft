@@ -111,7 +111,7 @@ DockingGroupViewTemplate {
             anchors.centerIn: parent
             width: control.verticalBar ? parent.width : 1
             height: control.verticalBar ? 1 : parent.height
-            color: contentHandle.pressed ? Theme.accentColor : Theme.dividerStrokeColor(control.ThemedItem.dividerStroke, Theme.splitterColor)
+            color: contentHandle.pressed ? Theme.pressedSplitterColor : Theme.dividerStrokeColor(control.ThemedItem.dividerStroke, Theme.splitterColor)
         }
     }
 

@@ -28,7 +28,7 @@ Item {
     id: backgroundItem
     property T.Popup control: null
     property color color: Theme.backgroundColor(backgroundItem.control?.ThemedItem.backgroundLevel ?? SVS.BL_Primary)
-    property color borderColor: Theme.borderColor
+    property color borderColor: Theme.containerBorderColor
     property real borderWidth: 1
     RectangularShadow {
         anchors.fill: backgroundArea

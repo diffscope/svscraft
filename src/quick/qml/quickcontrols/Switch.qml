@@ -66,7 +66,7 @@ T.Switch {
             height: parent.height - 4
             anchors.verticalCenter: parent.verticalCenter
             radius: height / 2
-            readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, indicatorRect.hasAccentBackground)
+            readonly property color baseColor: indicatorRect.effectiveControlType === SVS.CT_Normal ? Theme.sliderThumbColor : Theme.foregroundColor(SVS.FL_Primary, indicatorRect.effectiveControlType)
             color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) :
                    control.down ? Theme.foregroundPressedColorChange.apply(baseColor) :
                    control.hovered ? Theme.foregroundHoveredColorChange.apply(baseColor) :

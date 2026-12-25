@@ -34,7 +34,7 @@ T.SplitView {
         id: handleDelegate
         implicitWidth: Theme.splitterHandleSize
         implicitHeight: Theme.splitterHandleSize
-        color: control.enabled && T.SplitHandle.pressed ? Theme.accentColor : Theme.dividerStrokeColor(control.ThemedItem.dividerStroke, Theme.splitterColor)
+        color: control.enabled && T.SplitHandle.pressed ? Theme.pressedSplitterColor : Theme.dividerStrokeColor(control.ThemedItem.dividerStroke, Theme.splitterColor)
         containmentMask: handleMouse
         visible: control.ThemedItem.splitHandleVisible
 

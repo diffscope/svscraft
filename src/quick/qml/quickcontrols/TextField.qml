@@ -42,10 +42,10 @@ T.TextField {
 
     color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
            Theme.foregroundPrimaryColor
-    selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) :
-                    Theme.accentColor
-    selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundOnAccentPrimaryColor) :
-                       Theme.foregroundOnAccentPrimaryColor
+    selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textSelectionColor) :
+                    Theme.textSelectionColor
+    selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.accentForegroundPrimaryColor) :
+                       Theme.accentForegroundPrimaryColor
     placeholderTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundSecondaryColor) :
                           Theme.foregroundSecondaryColor
     verticalAlignment: Text.AlignVCenter
@@ -92,7 +92,7 @@ T.TextField {
         color: control.ThemedItem.flat ? "transparent" :
                !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textFieldColor) :
                Theme.textFieldColor
-        border.color: control.activeFocus ? control.ThemedItem.controlType === SVS.CT_Normal ? Theme.accentColor : Theme.controlColor(control.ThemedItem.controlType) : Theme.borderColor
+        border.color: control.activeFocus ? control.ThemedItem.controlType === SVS.CT_Normal ? Theme.focusBorderColor : Theme.controlColor(control.ThemedItem.controlType) : Theme.controlBorderColor
         radius: 4
         Behavior on color {
             ColorAnimation {

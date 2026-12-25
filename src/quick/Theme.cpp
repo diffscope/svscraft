@@ -20,11 +20,9 @@
 #include "Theme.h"
 #include "Theme_p.h"
 
-#include <type_traits>
-
-#include <QQmlEngine>
 #include <QFont>
 #include <QQmlComponent>
+#include <QQmlEngine>
 
 #include <SVSCraftQml/private/SVSQmlNamespace_p.h>
 
@@ -99,11 +97,16 @@ namespace SVS {
             Q_EMIT backgroundColorChanged();
         } else if (property == QLatin1String("foregroundPrimaryColor") ||
                    property == QLatin1String("foregroundSecondaryColor") ||
-                   property == QLatin1String("foregroundOnAccentPrimaryColor") ||
-                   property == QLatin1String("foregroundOnAccentSecondaryColor")) {
+                   property == QLatin1String("accentForegroundPrimaryColor") ||
+                   property == QLatin1String("accentForegroundSecondaryColor") ||
+                   property == QLatin1String("warningForegroundPrimaryColor") ||
+                   property == QLatin1String("warningForegroundSecondaryColor") ||
+                   property == QLatin1String("errorForegroundPrimaryColor") ||
+                   property == QLatin1String("errorForegroundSecondaryColor")) {
             Q_EMIT foregroundColorChanged();
         } else if (property == QLatin1String("splitterColor") ||
-                   property == QLatin1String("borderColor")) {
+                   property == QLatin1String("containerBorderColor") ||
+                   property == QLatin1String("paneSeparatorColor")) {
             Q_EMIT dividerStrokeColorChanged();
         }
     }
@@ -125,31 +128,52 @@ namespace SVS {
     IMPLEMENTATION(font, font, setFont, resetFont)
 
     IMPLEMENTATION(accentColor, accentColor, setAccentColor, resetAccentColor)
+    IMPLEMENTATION(successColor, successColor, setSuccessColor, resetSuccessColor)
+    IMPLEMENTATION(infoColor, infoColor, setInfoColor, resetInfoColor)
     IMPLEMENTATION(warningColor, warningColor, setWarningColor, resetWarningColor)
     IMPLEMENTATION(errorColor, errorColor, setErrorColor, resetErrorColor)
-
-    IMPLEMENTATION(buttonColor, buttonColor, setButtonColor, resetButtonColor)
-    IMPLEMENTATION(textFieldColor, textFieldColor, setTextFieldColor, resetTextFieldColor)
-    IMPLEMENTATION(scrollBarColor, scrollBarColor, setScrollBarColor, resetScrollBarColor)
-    IMPLEMENTATION(borderColor, borderColor, setBorderColor, resetBorderColor)
+    IMPLEMENTATION(linkColor, linkColor, setLinkColor, resetLinkColor)
+    IMPLEMENTATION(highlightColor, highlightColor, setHighlightColor, resetHighlightColor)
 
     IMPLEMENTATION(backgroundPrimaryColor, backgroundPrimaryColor, setBackgroundPrimaryColor, resetBackgroundPrimaryColor)
     IMPLEMENTATION(backgroundSecondaryColor, backgroundSecondaryColor, setBackgroundSecondaryColor, resetBackgroundSecondaryColor)
     IMPLEMENTATION(backgroundTertiaryColor, backgroundTertiaryColor, setBackgroundTertiaryColor, resetBackgroundTertiaryColor)
     IMPLEMENTATION(backgroundQuaternaryColor, backgroundQuaternaryColor, setBackgroundQuaternaryColor, resetBackgroundQuaternaryColor)
+    IMPLEMENTATION(popupBackgroundColor, popupBackgroundColor, setPopupBackgroundColor, resetPopupBackgroundColor)
+    IMPLEMENTATION(tooltipBackgroundColor, tooltipBackgroundColor, setTooltipBackgroundColor, resetTooltipBackgroundColor)
+    IMPLEMENTATION(modalOverlayColor, modalOverlayColor, setModalOverlayColor, resetModalOverlayColor)
+    IMPLEMENTATION(modelessOverlayColor, modelessOverlayColor, setModelessOverlayColor, resetModelessOverlayColor)
+
+    IMPLEMENTATION(controlBorderColor, controlBorderColor, setControlBorderColor, resetControlBorderColor)
+    IMPLEMENTATION(containerBorderColor, containerBorderColor, setContainerBorderColor, resetContainerBorderColor)
+    IMPLEMENTATION(separatorColor, separatorColor, setSeparatorColor, resetSeparatorColor)
+    IMPLEMENTATION(focusBorderColor, focusBorderColor, setFocusBorderColor, resetFocusBorderColor)
+    IMPLEMENTATION(navigationColor, navigationColor, setNavigationColor, resetNavigationColor)
+    IMPLEMENTATION(flatButtonHighContrastBorderColor, flatButtonHighContrastBorderColor, setFlatButtonHighContrastBorderColor, resetFlatButtonHighContrastBorderColor)
     IMPLEMENTATION(splitterColor, splitterColor, setSplitterColor, resetSplitterColor)
+    IMPLEMENTATION(pressedSplitterColor, pressedSplitterColor, setPressedSplitterColor, resetPressedSplitterColor)
     IMPLEMENTATION(paneSeparatorColor, paneSeparatorColor, setPaneSeparatorColor, resetPaneSeparatorColor)
+    IMPLEMENTATION(shadowColor, shadowColor, setShadowColor, resetShadowColor)
 
     IMPLEMENTATION(foregroundPrimaryColor, foregroundPrimaryColor, setForegroundPrimaryColor, resetForegroundPrimaryColor)
     IMPLEMENTATION(foregroundSecondaryColor, foregroundSecondaryColor, setForegroundSecondaryColor, resetForegroundSecondaryColor)
-    IMPLEMENTATION(foregroundOnAccentPrimaryColor, foregroundOnAccentPrimaryColor, setForegroundOnAccentPrimaryColor, resetForegroundOnAccentPrimaryColor)
-    IMPLEMENTATION(foregroundOnAccentSecondaryColor, foregroundOnAccentSecondaryColor, setForegroundOnAccentSecondaryColor, resetForegroundOnAccentSecondaryColor)
-    IMPLEMENTATION(linkColor, linkColor, setLinkColor, resetLinkColor)
+    IMPLEMENTATION(accentForegroundPrimaryColor, accentForegroundPrimaryColor, setAccentForegroundPrimaryColor, resetAccentForegroundPrimaryColor)
+    IMPLEMENTATION(accentForegroundSecondaryColor, accentForegroundSecondaryColor, setAccentForegroundSecondaryColor, resetAccentForegroundSecondaryColor)
+    IMPLEMENTATION(warningForegroundPrimaryColor, warningForegroundPrimaryColor, setWarningForegroundPrimaryColor, resetWarningForegroundPrimaryColor)
+    IMPLEMENTATION(warningForegroundSecondaryColor, warningForegroundSecondaryColor, setWarningForegroundSecondaryColor, resetWarningForegroundSecondaryColor)
+    IMPLEMENTATION(errorForegroundPrimaryColor, errorForegroundPrimaryColor, setErrorForegroundPrimaryColor, resetErrorForegroundPrimaryColor)
+    IMPLEMENTATION(errorForegroundSecondaryColor, errorForegroundSecondaryColor, setErrorForegroundSecondaryColor, resetErrorForegroundSecondaryColor)
 
-    IMPLEMENTATION(navigationColor, navigationColor, setNavigationColor, resetNavigationColor)
-    IMPLEMENTATION(shadowColor, shadowColor, setShadowColor, resetShadowColor)
-    IMPLEMENTATION(highlightColor, highlightColor, setHighlightColor, resetHighlightColor)
-    IMPLEMENTATION(flatButtonHighContrastBorderColor, flatButtonHighContrastBorderColor, setFlatButtonHighContrastBorderColor, resetFlatButtonHighContrastBorderColor)
+    IMPLEMENTATION(buttonColor, buttonColor, setButtonColor, resetButtonColor)
+    IMPLEMENTATION(textFieldColor, textFieldColor, setTextFieldColor, resetTextFieldColor)
+    IMPLEMENTATION(textSelectionColor, textSelectionColor, setTextSelectionColor, resetTextSelectionColor)
+    IMPLEMENTATION(menuItemHoveredColor, menuItemHoveredColor, setMenuItemHoveredColor, resetMenuItemHoveredColor)
+    IMPLEMENTATION(tabBarColor, tabBarColor, setTabBarColor, resetTabBarColor)
+    IMPLEMENTATION(trackColor, trackColor, setTrackColor, resetTrackColor)
+    IMPLEMENTATION(sliderThumbColor, sliderThumbColor, setSliderThumbColor, resetSliderThumbColor)
+    IMPLEMENTATION(scrollBarColor, scrollBarColor, setScrollBarColor, resetScrollBarColor)
+    IMPLEMENTATION(closeButtonHoveredColor, closeButtonHoveredColor, setCloseButtonHoveredColor, resetCloseButtonHoveredColor)
+    IMPLEMENTATION(closeButtonPressedColor, closeButtonPressedColor, setCloseButtonPressedColor, resetCloseButtonPressedColor)
 
     IMPLEMENTATION(controlDisabledColorChange, controlDisabledColorChange, setControlDisabledColorChange, resetControlDisabledColorChange)
     IMPLEMENTATION(foregroundDisabledColorChange, foregroundDisabledColorChange, setForegroundDisabledColorChange, resetForegroundDisabledColorChange)
@@ -158,12 +182,15 @@ namespace SVS {
     IMPLEMENTATION(controlPressedColorChange, controlPressedColorChange, setControlPressedColorChange, resetControlPressedColorChange)
     IMPLEMENTATION(foregroundPressedColorChange, foregroundPressedColorChange, setForegroundPressedColorChange, resetForegroundPressedColorChange)
     IMPLEMENTATION(controlCheckedColorChange, controlCheckedColorChange, setControlCheckedColorChange, resetControlCheckedColorChange)
+    IMPLEMENTATION(systemButtonHoveredColorChange, systemButtonHoveredColorChange, setSystemButtonHoveredColorChange, resetSystemButtonHoveredColorChange)
+    IMPLEMENTATION(systemButtonPressedColorChange, systemButtonPressedColorChange, setSystemButtonPressedColorChange, resetSystemButtonPressedColorChange)
 
     IMPLEMENTATION(annotationPopupTitleColorChange, annotationPopupTitleColorChange, setAnnotationPopupTitleColorChange, resetAnnotationPopupTitleColorChange)
     IMPLEMENTATION(annotationPopupContentColorChange, annotationPopupContentColorChange, setAnnotationPopupContentColorChange, resetAnnotationPopupContentColorChange)
 
     IMPLEMENTATION(dockingPanelHeaderActiveColorChange, dockingPanelHeaderActiveColorChange, setDockingPanelHeaderActiveColorChange, resetDockingPanelHeaderActiveColorChange)
-
+    IMPLEMENTATION(dockingDropGuideColor, dockingDropGuideColor, setDockingDropGuideColor, resetDockingDropGuideColor)
+    IMPLEMENTATION(dockingDropGuideHighlightedColor, dockingDropGuideHighlightedColor, setDockingDropGuideHighlightedColor, resetDockingDropGuideHighlightedColor)
 
     IMPLEMENTATION(colorAnimationDuration, colorAnimationDuration, setColorAnimationDuration, resetColorAnimationDuration)
     IMPLEMENTATION(visualEffectAnimationDuration, visualEffectAnimationDuration, setVisualEffectAnimationDuration, resetVisualEffectAnimationDuration)
@@ -174,7 +201,6 @@ namespace SVS {
     IMPLEMENTATION(doubleClickResetEnabled, doubleClickResetEnabled, setDoubleClickResetEnabled, resetDoubleClickResetEnabled)
 
     IMPLEMENTATION(splitterHandleSize, splitterHandleSize, setSplitterHandleSize, resetSplitterHandleSize)
-
 
 }
 

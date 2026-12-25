@@ -55,10 +55,10 @@ Rectangle {
     radius: width / 2
     width: implicitWidth * (!controlItem.enabled ? 1.1 : pressed ? 1 : hovered ? 1.25 : 1.1)
     height: width
-    color: !controlItem.enabled ? Theme.controlDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-           pressed ? Theme.controlPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-           hovered ? Theme.controlHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-           Theme.foregroundPrimaryColor
+    color: !controlItem.enabled ? Theme.controlDisabledColorChange.apply(Theme.sliderThumbColor) :
+           pressed ? Theme.controlPressedColorChange.apply(Theme.sliderThumbColor) :
+           hovered ? Theme.controlHoveredColorChange.apply(Theme.sliderThumbColor) :
+           Theme.sliderThumbColor
     Behavior on width {
         NumberAnimation {
             duration: Theme.visualEffectAnimationDuration

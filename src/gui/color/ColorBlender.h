@@ -29,6 +29,21 @@
 namespace SVS {
 
     struct ColorBlender {
+        enum class BlendMode : quint8 {
+            Normal,
+            Multiply,
+            Screen,
+            Overlay,
+            Darken,
+            Lighten,
+            ColorDodge,
+            ColorBurn,
+            HardLight,
+            SoftLight,
+            Difference,
+            Exclusion,
+        };
+
         struct Normal {
             inline constexpr int operator()(int cb, int cs) const {
                 return cs;
@@ -111,7 +126,7 @@ namespace SVS {
         };
         struct Exclusion {
             inline constexpr int operator()(int cb, int cs) const {
-                return cb + cs - pn(cb * cs);
+                return cb + cs - 2 * pn(cb * cs);
             }
         };
 
@@ -139,6 +154,36 @@ namespace SVS {
                 qAlpha(source)
             );
             return composite(source, backdrop);
+        }
+
+        inline static QRgb blend(BlendMode mode, QRgb source, QRgb backdrop) {
+            switch (mode) {
+                case BlendMode::Normal:
+                    return blend<Normal>(source, backdrop);
+                case BlendMode::Multiply:
+                    return blend<Multiply>(source, backdrop);
+                case BlendMode::Screen:
+                    return blend<Screen>(source, backdrop);
+                case BlendMode::Overlay:
+                    return blend<Overlay>(source, backdrop);
+                case BlendMode::Darken:
+                    return blend<Darken>(source, backdrop);
+                case BlendMode::Lighten:
+                    return blend<Lighten>(source, backdrop);
+                case BlendMode::ColorDodge:
+                    return blend<ColorDodge>(source, backdrop);
+                case BlendMode::ColorBurn:
+                    return blend<ColorBurn>(source, backdrop);
+                case BlendMode::HardLight:
+                    return blend<HardLight>(source, backdrop);
+                case BlendMode::SoftLight:
+                    return blend<SoftLight>(source, backdrop);
+                case BlendMode::Difference:
+                    return blend<Difference>(source, backdrop);
+                case BlendMode::Exclusion:
+                    return blend<Exclusion>(source, backdrop);
+            }
+            return blend<Normal>(source, backdrop);
         }
 
     private:

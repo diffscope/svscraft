@@ -49,7 +49,7 @@ T.GroupBox {
         }
         Rectangle {
             implicitHeight: 1
-            color: Theme.borderColor
+            color: Theme.separatorColor
             Layout.fillWidth: true
         }
         Button {

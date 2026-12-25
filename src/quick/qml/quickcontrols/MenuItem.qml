@@ -37,15 +37,15 @@ T.MenuItem {
 
     font: Theme.font
 
-    readonly property bool _onAccent: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+    readonly property int _effectiveControlType: control.background instanceof ButtonRectangle ? control.background.effectiveControlType : SVS.CT_Normal
 
-    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._onAccent)
+    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._effectiveControlType)
     readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
                                               control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
                                               control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
                                               _baseForegroundColor
 
-    readonly property color _baseSecondaryColor: Theme.foregroundColor(SVS.FL_Secondary, control._onAccent)
+    readonly property color _baseSecondaryColor: Theme.foregroundColor(SVS.FL_Secondary, control._effectiveControlType)
 
     icon.width: 16
     icon.height: 16
@@ -170,17 +170,17 @@ T.MenuItem {
     background: ButtonRectangle {
         control: control
         flat: true
-        hasAccentBackground: control.enabled && (control.down || control.hovered || (control.subMenu?.visible ?? false))
+        effectiveControlType: control.enabled && (control.down || control.hovered || (control.subMenu?.visible ?? false)) ? SVS.CT_Accent : SVS.CT_Normal
         checked: false
 
         implicitWidth: 200
         implicitHeight: 24
         width: control.width
         height: control.height
-        color: !control.enabled ? Theme.buttonColor :
-               control.down ? Theme.controlPressedColorChange.apply(Theme.accentColor) :
-               hasAccentBackground ? Theme.controlHoveredColorChange.apply(Theme.accentColor) :
-               Theme.buttonColor
+        color: !control.enabled ? Theme.popupBackgroundColor :
+               control.down ? Theme.controlPressedColorChange.apply(Theme.menuItemHoveredColor) :
+               effectiveControlType !== SVS.CT_Normal ? Theme.controlHoveredColorChange.apply(Theme.menuItemHoveredColor) :
+               Theme.popupBackgroundColor
         radius: 2
     }
 }

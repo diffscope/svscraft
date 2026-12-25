@@ -38,18 +38,19 @@ QtObject {
     }
 
     function foregroundColor(theme) {
-        return (foregroundLevel, onAccent = false) => {
-            switch (foregroundLevel) {
-                case SVS.FL_Primary:
-                    return onAccent ? theme.foregroundOnAccentPrimaryColor : theme.foregroundPrimaryColor
-                case SVS.FL_Secondary:
-                    return onAccent ? theme.foregroundOnAccentSecondaryColor : theme.foregroundSecondaryColor
-                case SVS.FL_OnAccentPrimary:
-                    return theme.foregroundOnAccentPrimaryColor
-                case SVS.FL_OnAccentSecondary:
-                    return theme.foregroundOnAccentSecondaryColor
+        return (foregroundLevel, controlType = SVS.CT_Normal) => {
+            const secondary = foregroundLevel === SVS.FL_Secondary
+            switch (controlType) {
+                case SVS.CT_Accent:
+                    return secondary ? theme.accentForegroundSecondaryColor : theme.accentForegroundPrimaryColor
+                case SVS.CT_Warning:
+                    return secondary ? theme.warningForegroundSecondaryColor : theme.warningForegroundPrimaryColor
+                case SVS.CT_Error:
+                    return secondary ? theme.errorForegroundSecondaryColor : theme.errorForegroundPrimaryColor
+                case SVS.CT_Normal:
+                default:
+                    return secondary ? theme.foregroundSecondaryColor : theme.foregroundPrimaryColor
             }
-            return undefined
         }
     }
 
@@ -61,7 +62,7 @@ QtObject {
                 case SVS.DS_None:
                     return Qt.rgba(0, 0, 0, 0)
                 case SVS.DS_Border:
-                    return theme.borderColor
+                    return theme.containerBorderColor
                 case SVS.DS_Splitter:
                     return theme.splitterColor
                 case SVS.DS_PaneSeparator:

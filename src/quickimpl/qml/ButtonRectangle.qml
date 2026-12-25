@@ -21,8 +21,7 @@ Rectangle {
             return !flat && type === SVS.CT_Normal ? SVS.CT_Accent : type
         return control.checkable ? SVS.CT_Normal : type
     }
-    property bool hasAccentBackground: fillType !== SVS.CT_Normal
-                            && (!flat || control.enabled && (selected || down || hovered))
+    property int effectiveControlType: (!flat || control.enabled && (selected || down || hovered)) ? fillType : SVS.CT_Normal
     readonly property color baseColor: {
         const color = Theme.controlColor(fillType)
         return flat && selected && fillType === SVS.CT_Normal
@@ -44,7 +43,7 @@ Rectangle {
         return idleColor
     }
     border.color: visualFocus ? Theme.navigationColor :
-            Theme.flatButtonHighContrastBorderColor.a === 0 || ((!control.enabled || !hovered) && !down && !checked && !control.highlighted) ? Theme.borderColor :
+            Theme.flatButtonHighContrastBorderColor.a === 0 || ((!control.enabled || !hovered) && !down && !checked && !control.highlighted) ? Theme.controlBorderColor :
             Theme.flatButtonHighContrastBorderColor
     border.width: visualFocus ? 2 : flat && (((!control.enabled || !hovered) && !down && !checked && !control.highlighted) || Theme.flatButtonHighContrastBorderColor.a === 0) ? 0 : 1
 

@@ -37,10 +37,10 @@ T.TextArea {
 
     color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
            Theme.foregroundPrimaryColor
-    selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) :
-                    Theme.accentColor
-    selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundOnAccentPrimaryColor) :
-                       Theme.foregroundOnAccentPrimaryColor
+    selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textSelectionColor) :
+                    Theme.textSelectionColor
+    selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.accentForegroundPrimaryColor) :
+                       Theme.accentForegroundPrimaryColor
     placeholderTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundSecondaryColor) :
                           Theme.foregroundSecondaryColor
     verticalAlignment: Text.AlignTop
@@ -86,7 +86,7 @@ T.TextArea {
         border.width: control.activeFocus ? 2 : 1
         color: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textFieldColor) :
                Theme.textFieldColor
-        border.color: control.activeFocus ? Theme.accentColor : Theme.borderColor
+        border.color: control.activeFocus ? Theme.focusBorderColor : Theme.controlBorderColor
         radius: 4
         Behavior on color {
             ColorAnimation {

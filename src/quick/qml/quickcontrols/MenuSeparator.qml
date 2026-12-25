@@ -38,6 +38,6 @@ T.MenuSeparator {
     contentItem: Rectangle {
         implicitWidth: 188
         implicitHeight: 1
-        color: Theme.borderColor
+        color: Theme.separatorColor
     }
 }

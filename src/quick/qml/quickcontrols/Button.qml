@@ -48,7 +48,7 @@ T.Button {
              : SVS.CT_Normal
     }
 
-    readonly property color _baseForegroundColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.background instanceof ButtonRectangle && control.background.hasAccentBackground)
+    readonly property color _baseForegroundColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.background instanceof ButtonRectangle ? control.background.effectiveControlType : SVS.CT_Normal)
     readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
                                               control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
                                               control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :

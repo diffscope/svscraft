@@ -81,10 +81,10 @@ T.ComboBox {
         font: control.font
         color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
                Theme.foregroundPrimaryColor
-        selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.accentColor) :
-                        Theme.accentColor
-        selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundOnAccentPrimaryColor) :
-                           Theme.foregroundOnAccentPrimaryColor
+        selectionColor: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textSelectionColor) :
+                        Theme.textSelectionColor
+        selectedTextColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.accentForegroundPrimaryColor) :
+                           Theme.accentForegroundPrimaryColor
 
         enabled: control.editable
         autoScroll: control.editable
@@ -101,7 +101,7 @@ T.ComboBox {
 
         color: !control.enabled ? Theme.controlDisabledColorChange.apply(Theme.textFieldColor) :
                Theme.textFieldColor
-        border.color: control.editable && control.contentItem.activeFocus ? Theme.accentColor : control.visualFocus ? Theme.navigationColor : Theme.borderColor
+        border.color: control.editable && control.contentItem.activeFocus ? Theme.focusBorderColor : control.visualFocus ? Theme.navigationColor : Theme.controlBorderColor
         border.width: control.visualFocus || control.editable && control.contentItem.activeFocus ? 2 : 1
         radius: 4
         Behavior on color {
@@ -142,7 +142,7 @@ T.ComboBox {
                 width: parent.width
                 height: parent.height
                 color: "transparent"
-                border.color: Theme.borderColor
+                border.color: Theme.containerBorderColor
                 radius: 4
             }
 
@@ -150,7 +150,7 @@ T.ComboBox {
         }
 
         background: PopupBackground {
-            color: Theme.buttonColor
+            color: Theme.popupBackgroundColor
             borderWidth: 0
         }
     }

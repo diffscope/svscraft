@@ -67,7 +67,7 @@ T.RadioButton {
             height: parent.height / 2
             anchors.centerIn: parent
             radius: height / 2
-            property color _baseColor: control.checked ? Theme.foregroundColor(SVS.FL_Primary, indicatorRect.hasAccentBackground) : "transparent"
+            property color _baseColor: control.checked ? Theme.foregroundColor(SVS.FL_Primary, indicatorRect.effectiveControlType) : "transparent"
             color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseColor) :
                    _baseColor
             Behavior on color {

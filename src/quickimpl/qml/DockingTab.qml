@@ -39,8 +39,7 @@ DockingTabButton {
             font: GlobalHelper.fontWithPixelSize(control.font, 8)
             textFormat: Text.PlainText
             text: (control.panel?.badgeNumber ?? 0).toLocaleString()
-            ThemedItem.foregroundLevel: (control.panel?.badgeType ?? SVS.CT_Accent) === SVS.CT_Normal
-                                      ? SVS.FL_Primary : SVS.FL_OnAccentPrimary
+            ThemedItem.controlType: control.panel?.badgeType ?? SVS.CT_Accent
             Accessible.ignored: true
         }
     }

@@ -36,8 +36,8 @@ Rectangle {
     width: controlItem.horizontal ? controlItem.availableWidth : implicitWidth
     height: controlItem.horizontal ? implicitHeight : controlItem.availableHeight
     radius: 2
-    color: !controlItem.enabled ? Theme.controlDisabledColorChange.apply(Theme.buttonColor) :
-           Theme.buttonColor
+    color: !controlItem.enabled ? Theme.controlDisabledColorChange.apply(Theme.trackColor) :
+           Theme.trackColor
     Behavior on color {
         ColorAnimation {
             duration: Theme.colorAnimationDuration
@@ -66,7 +66,7 @@ Rectangle {
         anchors.fill: parent
         radius: 4
         color: "transparent"
-        border.color: Theme.borderColor
+        border.color: Theme.controlBorderColor
         border.width: 0.5
     }
 }

@@ -28,5 +28,5 @@ Rectangle {
     Layout.fillHeight: true
     Layout.topMargin: 4
     Layout.bottomMargin: 4
-    color: Theme.borderColor
+    color: Theme.separatorColor
 }

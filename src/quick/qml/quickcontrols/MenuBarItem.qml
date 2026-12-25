@@ -46,9 +46,9 @@ T.MenuBarItem {
 
     font: Theme.font
 
-    readonly property bool _onAccent: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+    readonly property int _effectiveControlType: control.background instanceof ButtonRectangle ? control.background.effectiveControlType : SVS.CT_Normal
 
-    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._onAccent)
+    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._effectiveControlType)
     readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
                                               control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
                                               control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
@@ -90,14 +90,14 @@ T.MenuBarItem {
     background: ButtonRectangle {
         control: control
         flat: true
-        hasAccentBackground: control.enabled && (control.down || control.hovered || (control.menu?.visible ?? false))
+        effectiveControlType: control.enabled && (control.down || control.hovered || (control.menu?.visible ?? false)) ? SVS.CT_Accent : SVS.CT_Normal
         checked: false
 
         implicitWidth: 24
         implicitHeight: 24
         color: !control.enabled ? "transparent" :
-               control.down && control.enabled ? Theme.controlPressedColorChange.apply(Theme.accentColor) :
-               hasAccentBackground ? Theme.controlHoveredColorChange.apply(Theme.accentColor) :
+               control.down && control.enabled ? Theme.controlPressedColorChange.apply(Theme.menuItemHoveredColor) :
+               effectiveControlType !== SVS.CT_Normal ? Theme.controlHoveredColorChange.apply(Theme.menuItemHoveredColor) :
                "transparent"
         radius: 4
     }

@@ -37,9 +37,9 @@ T.TabButton {
     padding: 6
     horizontalPadding: 8
     spacing: 4
-    readonly property bool _onAccent: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+    readonly property int _effectiveControlType: control.background instanceof ButtonRectangle ? control.background.effectiveControlType : SVS.CT_Normal
 
-    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._onAccent)
+    readonly property color _baseForegroundColor: Theme.foregroundColor(SVS.FL_Primary, control._effectiveControlType)
     readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
                                               control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
                                               control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
@@ -85,16 +85,17 @@ T.TabButton {
         flat: true
         implicitWidth: 64
         implicitHeight: 20
-        hasAccentBackground: control.checked && control.ThemedItem.tabIndicator === SVS.TI_Fill
+        effectiveControlType: control.checked && control.ThemedItem.tabIndicator === SVS.TI_Fill ? control.ThemedItem.controlType : SVS.CT_Normal
         color: {
-            const fillColor = hasAccentBackground ? Theme.accentColor : Theme.buttonColor
+            const hasFill = effectiveControlType !== SVS.CT_Normal
+            const fillColor = hasFill ? Theme.controlColor(effectiveControlType) : Theme.tabBarColor
             if (!control.enabled)
-                return hasAccentBackground ? Theme.controlDisabledColorChange.apply(fillColor) : "transparent"
+                return hasFill ? Theme.controlDisabledColorChange.apply(fillColor) : "transparent"
             if (control.down)
                 return Theme.controlPressedColorChange.apply(fillColor)
             if (control.hovered)
                 return Theme.controlHoveredColorChange.apply(fillColor)
-            return hasAccentBackground ? fillColor : "transparent"
+            return hasFill ? fillColor : "transparent"
         }
         radius: 4
 

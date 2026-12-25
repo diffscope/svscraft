@@ -17,7 +17,7 @@ DockingViewTemplate {
     property Component groupDelegate: DockingGroupView {}
 
     property Component separatorDelegate: Rectangle {
-        color: parent?.parent?.pressed ? Theme.accentColor : Theme.dividerStrokeColor(control.ThemedItem.dividerStroke, Theme.splitterColor)
+        color: parent?.parent?.pressed ? Theme.pressedSplitterColor : Theme.dividerStrokeColor(control.ThemedItem.dividerStroke, Theme.splitterColor)
     }
     property bool automaticFloatingWindows: true
     readonly property var currentDropTarget: {
@@ -101,8 +101,7 @@ DockingViewTemplate {
         Rectangle {
             anchors.fill: parent
             visible: parent.containsDrag
-            color: Theme.accentColor
-            opacity: 0.25
+            color: Theme.dockingDropGuideHighlightedColor
         }
     }
 

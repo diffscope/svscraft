@@ -153,7 +153,7 @@ ${dialog.detailedText.length !== 0 ? `${dialog.detailedText}\n------------------
                     Layout.alignment: Qt.AlignTop
                     Layout.preferredWidth: 48
                     Layout.preferredHeight: 48
-                    color: dialog.icon === SVS.Warning ? Theme.warningColor : dialog.icon === SVS.Critical ? Theme.errorColor : dialog.icon === SVS.Success || dialog.icon === SVS.Tip ? Theme.accentColor : Theme.foregroundPrimaryColor
+                    color: dialog.icon === SVS.Warning ? Theme.warningColor : dialog.icon === SVS.Critical ? Theme.errorColor : dialog.icon === SVS.Success ? Theme.successColor : dialog.icon === SVS.Tip ? Theme.infoColor : Theme.foregroundPrimaryColor
                     sourceSize.width: 48
                     sourceSize.height: 48
                     source: `image://fluent-system-icons/${dialog.icon === SVS.Information ? "info" : dialog.icon === SVS.Warning ? "warning" : dialog.icon === SVS.Critical ? "dismiss_circle" : dialog.icon === SVS.Question ? "question_circle" : dialog.icon === SVS.Success ? "checkmark_circle" : "info_sparkle"}?size=48&style=regular`

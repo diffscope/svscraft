@@ -34,6 +34,6 @@ T.Frame {
     background: Rectangle {
         color: Theme.backgroundColor(control.ThemedItem.backgroundLevel)
         border.width: 1
-        border.color: Theme.borderColor
+        border.color: Theme.containerBorderColor
     }
 }

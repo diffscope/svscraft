@@ -31,12 +31,12 @@ Impl.IconLabel { // TODO avoid Qt private implementation in future
 
     icon.width: 16
     icon.height: 16
-    icon.color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) : Theme.foregroundColor(control.ThemedItem.foregroundLevel)
+    icon.color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.ThemedItem.controlType)) : Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.ThemedItem.controlType)
 
     Accessible.role: Accessible.StaticText
     // Accessible.name: text
 
     font: Theme.font
 
-    color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel)) : Theme.foregroundColor(control.ThemedItem.foregroundLevel)
+    color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.ThemedItem.controlType)) : Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.ThemedItem.controlType)
 }

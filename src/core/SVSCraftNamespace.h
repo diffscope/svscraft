@@ -40,7 +40,6 @@ namespace SVS {
 
         enum ForegroundLevel {
             FL_Primary, FL_Secondary,
-            FL_OnAccentPrimary, FL_OnAccentSecondary,
         };
         Q_ENUM_NS(ForegroundLevel)
 

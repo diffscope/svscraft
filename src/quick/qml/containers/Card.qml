@@ -46,7 +46,7 @@ Item {
         anchors.fill: parent
         color: Theme.backgroundColor(card.ThemedItem.backgroundLevel)
         border.width: 1
-        border.color: Theme.borderColor
+        border.color: Theme.containerBorderColor
         topLeftRadius: card.atTop ? 2 : 0
         topRightRadius: topLeftRadius
         bottomLeftRadius: card.atBottom ? 2 : 0

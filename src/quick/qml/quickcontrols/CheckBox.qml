@@ -68,7 +68,7 @@ T.CheckBox {
             sourceSize.height: 16
             source: "image://fluent-system-icons/checkmark?size=16"
             opacity: color.a ? 1 : 0
-            property color _baseColor: control.checkState === Qt.Checked ? Theme.foregroundColor(SVS.FL_Primary, indicatorRect.hasAccentBackground) : "transparent"
+            property color _baseColor: control.checkState === Qt.Checked ? Theme.foregroundColor(SVS.FL_Primary, indicatorRect.effectiveControlType) : "transparent"
             color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseColor) :
                    _baseColor
             Behavior on color {
@@ -84,7 +84,7 @@ T.CheckBox {
             height: parent.height / 2
             anchors.centerIn: parent
             radius: 1
-            property color _baseColor: control.checkState === Qt.PartiallyChecked ? Theme.foregroundColor(SVS.FL_Primary, indicatorRect.hasAccentBackground) : "transparent"
+            property color _baseColor: control.checkState === Qt.PartiallyChecked ? Theme.foregroundColor(SVS.FL_Primary, indicatorRect.effectiveControlType) : "transparent"
             color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseColor) :
                    _baseColor
             Behavior on color {
@@ -102,8 +102,8 @@ T.CheckBox {
 
         text: control.text
         font: control.font
-        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-               Theme.foregroundPrimaryColor
+        readonly property color baseColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel)
+        color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) : baseColor
 
         Behavior on color {
             ColorAnimation {

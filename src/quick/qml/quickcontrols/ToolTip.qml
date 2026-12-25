@@ -104,8 +104,8 @@ T.ToolTip {
         Rectangle {
             id: backgroundArea
             anchors.fill: parent
-            color: Theme.backgroundQuaternaryColor
-            border.color: Theme.borderColor
+            color: Theme.tooltipBackgroundColor
+            border.color: Theme.containerBorderColor
             radius: 2
         }
     }

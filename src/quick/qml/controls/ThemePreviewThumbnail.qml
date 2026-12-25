@@ -16,7 +16,7 @@ Item {
     property color accentColor: Theme.accentColor
     property color buttonColor: Theme.buttonColor
     property color textFieldColor: Theme.textFieldColor
-    property color borderColor: Theme.borderColor
+    property color borderColor: Theme.containerBorderColor
     property color backgroundPrimaryColor: Theme.backgroundPrimaryColor
     property color backgroundSecondaryColor: Theme.backgroundSecondaryColor
     property color backgroundTertiaryColor: Theme.backgroundTertiaryColor
@@ -129,7 +129,7 @@ Item {
         id: border
         anchors.fill: parent
         color: "transparent"
-        border.color: Theme.borderColor
+        border.color: Theme.containerBorderColor
     }
 
 }

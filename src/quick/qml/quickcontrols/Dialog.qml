@@ -104,10 +104,10 @@ T.Dialog {
     }
 
     T.Overlay.modal: Rectangle {
-        color: Color.transparent(control.palette.shadow, 0.5)
+        color: Theme.modalOverlayColor
     }
 
     T.Overlay.modeless: Rectangle {
-        color: Color.transparent(control.palette.shadow, 0.12)
+        color: Theme.modelessOverlayColor
     }
 }

@@ -46,6 +46,7 @@ T.Button {
             anchors.centerIn: parent
             visible: button.useWindowsStyle && Qt.platform.os === "windows"
             color: !button.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
+                   button.type === SystemButton.Close && (button.hovered || button.pressed) ? Theme.errorForegroundPrimaryColor :
                    button.hovered ? Theme.foregroundPrimaryColor :
                    !Window.active ? Theme.foregroundSecondaryColor :
                    Theme.foregroundPrimaryColor
@@ -73,6 +74,7 @@ T.Button {
             anchors.centerIn: parent
             visible: !button.useWindowsStyle || Qt.platform.os !== "windows"
             color: !button.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
+                   button.type === SystemButton.Close && (button.hovered || button.pressed) ? Theme.errorForegroundPrimaryColor :
                    button.hovered ? Theme.foregroundPrimaryColor :
                    !Window.active ? Theme.foregroundSecondaryColor :
                    Theme.foregroundPrimaryColor
@@ -103,10 +105,10 @@ T.Button {
             width: button.useWindowsStyle && Qt.platform.os === "windows" ? parent.width : 20
             height: button.useWindowsStyle && Qt.platform.os === "windows" ? parent.height : 20
             radius: button.useWindowsStyle && Qt.platform.os === "windows" ? 0 : 10
-            readonly property color hoveredColor: Qt.rgba(Theme.foregroundPrimaryColor.r, Theme.foregroundPrimaryColor.g, Theme.foregroundPrimaryColor.b, Theme.foregroundPrimaryColor.a * 0.2)
-            readonly property color pressedColor: Qt.rgba(Theme.foregroundPrimaryColor.r, Theme.foregroundPrimaryColor.g, Theme.foregroundPrimaryColor.b, Theme.foregroundPrimaryColor.a * 0.1)
-            readonly property color closeHoveredColor: "#E81123"
-            readonly property color closePressedColor: "#9E1E2A"
+            readonly property color hoveredColor: Theme.systemButtonHoveredColorChange.apply(Theme.foregroundPrimaryColor)
+            readonly property color pressedColor: Theme.systemButtonPressedColorChange.apply(Theme.foregroundPrimaryColor)
+            readonly property color closeHoveredColor: Theme.closeButtonHoveredColor
+            readonly property color closePressedColor: Theme.closeButtonPressedColor
             color: {
                 if (button.pressed) {
                     return button.type === SystemButton.Close ? closePressedColor : pressedColor

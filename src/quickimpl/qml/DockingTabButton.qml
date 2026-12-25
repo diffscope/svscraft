@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
+import SVSCraft
 import SVSCraft.UIComponents
 import SVSCraft.UIComponents.impl
 
@@ -30,7 +31,7 @@ ToolButton {
     }
 
     readonly property color baseLabelColor: Theme.foregroundColor(ThemedItem.foregroundLevel,
-                                                                  control.background instanceof ButtonRectangle && control.background.hasAccentBackground)
+                                                                  control.background instanceof ButtonRectangle ? control.background.effectiveControlType : SVS.CT_Normal)
     readonly property color labelColor: !enabled ? Theme.foregroundDisabledColorChange.apply(baseLabelColor) :
                                         down ? Theme.foregroundPressedColorChange.apply(baseLabelColor) :
                                         hovered ? Theme.foregroundHoveredColorChange.apply(baseLabelColor) :

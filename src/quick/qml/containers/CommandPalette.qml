@@ -135,9 +135,9 @@ Popup {
             return baseColor
         }
 
-        property color _titleColor: effectiveTextColor(Theme.foregroundColor(SVS.FL_Primary, itemDelegate.hasAccentBackground))
-        property color _subtitleColor: effectiveTextColor(Theme.foregroundColor(SVS.FL_Secondary, itemDelegate.hasAccentBackground))
-        property color _tagColor: itemDelegate.hasAccentBackground ? Theme.foregroundOnAccentPrimaryColor : Theme.accentColor
+        property color _titleColor: effectiveTextColor(Theme.foregroundColor(SVS.FL_Primary, itemDelegate.effectiveControlType))
+        property color _subtitleColor: effectiveTextColor(Theme.foregroundColor(SVS.FL_Secondary, itemDelegate.effectiveControlType))
+        property color _tagColor: itemDelegate.effectiveControlType !== SVS.CT_Normal ? Theme.foregroundColor(SVS.FL_Primary, itemDelegate.effectiveControlType) : Theme.accentColor
         Behavior on _titleColor {
             ColorAnimation {
                 duration: Theme.colorAnimationDuration
@@ -187,7 +187,7 @@ Popup {
                             Layout.fillWidth: true
                             clip: width < implicitWidth
                             font: popup.font
-                            text: CommandPaletteHelper.highlightString(itemDelegate.model.title ?? "", popup.filterText, Theme.highlightColor, Theme.foregroundOnAccentPrimaryColor)
+                            text: CommandPaletteHelper.highlightString(itemDelegate.model.title ?? "", popup.filterText, Theme.highlightColor, Theme.accentForegroundPrimaryColor)
                             color: itemDelegate._titleColor
                             textFormat: Qt.RichText
                         }
@@ -198,7 +198,7 @@ Popup {
                         visible: text !== ""
                         clip: width < implicitWidth
                         font: popup.font
-                        text: CommandPaletteHelper.highlightString(itemDelegate.model.detail ?? "", popup.filterText, Theme.highlightColor, Theme.foregroundOnAccentSecondaryColor)
+                        text: CommandPaletteHelper.highlightString(itemDelegate.model.detail ?? "", popup.filterText, Theme.highlightColor, Theme.accentForegroundSecondaryColor)
                         color: itemDelegate._subtitleColor
                         textFormat: Qt.RichText
                     }
@@ -214,7 +214,7 @@ Popup {
                 }
                 Switch {
                     id: checkState
-                    ThemedItem.foregroundLevel: itemDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
+                    Theme.foregroundPrimaryColor: itemDelegate.Theme.foregroundColor(SVS.FL_Primary, itemDelegate.effectiveControlType)
                     visible: !!itemDelegate.model.checkable
                     checked: !!itemDelegate.model.checked
                     text: checked ? qsTr("On") : qsTr("Off")
@@ -236,7 +236,7 @@ Popup {
                         width: shortcutText.width + 2 * 4
                         height: shortcutText.height + 2 * 2
                         color: Theme.buttonColor
-                        border.color: Theme.borderColor
+                        border.color: Theme.controlBorderColor
                         radius: 2
                         visible: shortcutText.text.length !== 0
                         Text {
@@ -260,7 +260,7 @@ Popup {
             Text {
                 font: popup.font
                 visible: text !== ""
-                text: CommandPaletteHelper.highlightString(itemDelegate.model.subtitle || "", popup.filterText, Theme.highlightColor, Theme.foregroundOnAccentSecondaryColor)
+                text: CommandPaletteHelper.highlightString(itemDelegate.model.subtitle || "", popup.filterText, Theme.highlightColor, Theme.accentForegroundSecondaryColor)
                 color: itemDelegate._subtitleColor
                 textFormat: Qt.RichText
             }
@@ -330,7 +330,7 @@ Popup {
                             width: parent.width
                             height: 1
                             anchors.verticalCenter: parent.verticalCenter
-                            color: Theme.borderColor
+                            color: Theme.separatorColor
                         }
                     }
                 }

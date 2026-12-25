@@ -36,9 +36,9 @@ T.ItemDelegate {
 
     font: Theme.font
 
-    readonly property bool hasAccentBackground: control.background instanceof ButtonRectangle && control.background.hasAccentBackground
+    readonly property int effectiveControlType: control.background instanceof ButtonRectangle ? control.background.effectiveControlType : SVS.CT_Normal
 
-    readonly property color _baseForegroundColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.hasAccentBackground)
+    readonly property color _baseForegroundColor: Theme.foregroundColor(control.ThemedItem.foregroundLevel, control.effectiveControlType)
     readonly property color _foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(_baseForegroundColor) :
                                               control.down ? Theme.foregroundPressedColorChange.apply(_baseForegroundColor) :
                                               control.hovered ? Theme.foregroundHoveredColorChange.apply(_baseForegroundColor) :
@@ -81,8 +81,8 @@ T.ItemDelegate {
         flat: true
         implicitWidth: 100
         implicitHeight: 28
-        hasAccentBackground: control.highlighted && (control.enabled || !control.ThemedItem.flat)
-        readonly property color fillColor: control.highlighted ? Theme.accentColor : Theme.buttonColor
+        effectiveControlType: control.highlighted && (control.enabled || !control.ThemedItem.flat) ? SVS.CT_Accent : SVS.CT_Normal
+        readonly property color fillColor: control.highlighted ? Theme.menuItemHoveredColor : Theme.buttonColor
         color: {
             if (!control.enabled)
                 return control.ThemedItem.flat ? "transparent" : Theme.controlDisabledColorChange.apply(fillColor)

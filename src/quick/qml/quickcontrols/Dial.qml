@@ -80,7 +80,7 @@ T.Dial {
             anchors.fill: parent
             ShapePath {
                 strokeWidth: 2
-                strokeColor: control.Theme.accentColor
+                strokeColor: !control.enabled ? control.Theme.controlDisabledColorChange.apply(control.Theme.accentColor) : control.Theme.accentColor
                 fillColor: "transparent"
                 capStyle: ShapePath.RoundCap
                 PathAngleArc {
@@ -101,7 +101,7 @@ T.Dial {
         y: control.background.y + control.background.height / 2 - height / 2
         width: 1
         height: 4
-        readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, dialFace?.hasAccentBackground ?? false)
+        readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, dialFace?.effectiveControlType ?? SVS.CT_Normal)
         color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseColor) :
                control.pressed ? Theme.foregroundPressedColorChange.apply(baseColor) :
                control.hovered ? Theme.foregroundHoveredColorChange.apply(baseColor) :
